@@ -1,6 +1,6 @@
 Spice Strike | Unofficial fan game | GPL-2.0
 The game logic and renderer run directly as JavaScript in index.html.
-Browser edition, modified 2026-12-18. The Starport price calculation uses
+Sietch web edition. Based on the Sietch single-file release. The Starport price calculation uses
 JavaScript in this edition. Credits and licensing follow.
 
 Dune Dynasty and OpenDUNE contributors
@@ -11,6 +11,8 @@ Wave mechanics inspired by Direct Strike.
 Artwork and meshes from the project owner's Arrakis · The Great Erg.
 All third-party names and marks belong to their respective owners.
 No DOS game data or original game artwork is distributed.
+
+Command font adapted from Play, SIL OFL 1.1 (license in index.html).
 
 Three.js 0.185.1
 The MIT License
