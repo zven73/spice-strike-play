@@ -1,6 +1,8 @@
 Spice Strike | Unofficial fan game | GPL-2.0
 The game logic and renderer run directly as JavaScript in index.html.
-Sietch web edition. Based on the Sietch single-file release. The Starport price calculation uses
+Front edition, based on Sietch. Changes include reserve waves, siege damage,
+center income, unit tuning and randomized bot tactics.
+The Starport price calculation uses
 JavaScript in this edition. Credits and licensing follow.
 
 Dune Dynasty and OpenDUNE contributors

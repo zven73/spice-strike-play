@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0a1219"><title>Spice Strike · DOS / 3D · Battle for Arrakis</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+<meta name="theme-color" content="#0a1219"><title>Spice Strike · Front</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{color-scheme:dark;--bg:#0a1219;--panel:#111e27;--line:#2c414b;--cyan:#53efd8;--gold:#ffbf69;--red:#ff7968;--dim:#a1b5b9;--pad:clamp(7px,1vw,16px);font:15px Arial,sans-serif;color:#f9f1e0;font-variant-numeric:tabular-nums}
 [hidden]{display:none!important}
 body{margin:0;background:#070e14;overflow:hidden;height:100vh;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);user-select:none;-webkit-user-select:none;overscroll-behavior:none}
@@ -582,6 +582,55 @@ body{background:#211607}
  #menu #houses small{font-size:12px}#menu #houses b{font-size:14px;margin:0}
  #menu .setup{padding:5px 9px}#menu .headrow{margin-bottom:3px}#menu .setup :is(button,#seed),#menu #play{min-height:33px;height:35px}
  #menu .options,.watch{height:34px;margin:4px 0}#menu .aux{margin-top:4px}
+}
+
+/* Front */
+#menu .headrow strong{display:flex;align-items:center;gap:8px}
+#menu .headrow strong small{font:700 14px/1 Command,Arial,sans-serif;letter-spacing:1px;color:#ffd378;padding:4px 7px;background:#1a140b;border:1px solid #af853b}
+#frontLine{display:flex;align-items:center;gap:7px;margin:4px 0 9px;width:100%;font-size:15px;color:#ffedc5;text-shadow:1px 1px #16120d}
+#frontLine select{font:700 16px Command,Arial,sans-serif;min-height:42px;width:42%;min-width:111px;padding:3px 4px;color:#ffdb84;background:#17140c;border:2px solid;border-color:#17130d #82775a #82775a #17130d}
+#frontLine select:focus-visible{outline:2px solid #fc3;outline-offset:1px}
+#frontLine small{font:700 14px Command,Arial,sans-serif;margin-left:auto;text-align:right;color:#e3cb98}
+#game #left{container-type:inline-size}
+#game #left .strip b i{font-style:normal}
+#game #left .strip b small{font:700 13px/1 Command,Arial,sans-serif;color:#f8d486;letter-spacing:0;text-transform:none;margin-left:10px}
+#game #left .strip span.underSiege{color:#ff9979}
+@container(max-width:680px){
+ #game #left .strip b small{display:block;font-size:12px;margin:0;text-align:left}
+ #game #left .strip b i{font-size:13px;letter-spacing:0}
+}
+@media(max-height:575px){
+ #game #left .strip b small{display:none}
+ #frontLine{font-size:14px;margin:1px 0 3px}
+ #frontLine select{min-height:33px}
+}
+@media(max-width:470px){
+ #frontLine{font-size:14px;gap:5px;margin:3px 0 6px}
+ #frontLine small{font-size:13px}
+ #menu .headrow strong small{font-size:12px;padding:3px 4px}
+ #menu .headrow strong{gap:5px;font-size:15px}
+}
+@media(max-width:365px){
+ #menu .headrow strong{font-size:13px}
+ #game #left .strip{gap:4px;padding:0 4px}
+ #game #left .strip b i,#game #left .strip span{font-size:12px}
+}
+
+@media (max-height:575px) and (orientation:landscape){
+ #menu .headrow{margin-bottom:2px}
+ #menu #loadinfo{margin-top:5px;font-size:12px}
+ #menu #houses button{flex:none;padding:0 6px;min-height:42px;height:clamp(42px,11vh,53px)}
+ #menu #houses svg{width:28px}
+ #menu .aux{margin-top:4px}
+ #menu .setup :is(button,#seed),#menu #play{min-height:33px;height:34px}
+ #menu .setup{justify-content:safe center}
+ #overlay #dialog{padding:9px 14px;font-size:15px;line-height:1.15}
+ #overlay #dialog h2{margin:5px 0;font-size:21px}
+ #overlay #dialog p{margin:8px 0}
+ #overlay #dialog button{margin-top:5px;min-height:40px}
+}
+@container(min-width:555px){
+ #game #left .strip b small{display:inline;margin-left:8px}
 }
 </style></head>
 <body><script>/*! Three.js 0.185.1
@@ -6188,6 +6237,8 @@ if(RU)document.title='Spice Strike · DOS / 3D · Битва за Арракис
 document.body.insertAdjacentHTML('afterbegin',RU?"<main id=\"menu\">\n <section id=\"cover\"><img id=\"poster\" alt=\"Арракис · Битва в пустыне\"></section><section class=\"setup\"><div class=\"headrow\"><strong>SPICE STRIKE</strong><button id=\"herald\" hidden>Гербы</button><button class=\"vision\" aria-label=\"Переключить DOS или 3D\" type=\"button\">DOS / 3D</button></div><div class=\"eyebrow\">SPICE STRIKE · DOS / 3D &nbsp; // &nbsp; ВЫБОР ДОМА</div>\n <div id=\"houses\"></div>\n <div class=\"options\"><label>Код рынка <input id=\"seed\" inputmode=\"numeric\" type=\"number\" min=\"0\" max=\"65535\" value=\"1483\"></label><button id=\"shuffle\" aria-label=\"Сменить код\">⟳</button>\n <label class=\"watch\"><input type=\"checkbox\" id=\"watch\"> Бот × бот</label></div>\n <button class=\"primary\" id=\"play\">НАЧАТЬ БОЙ</button>\n <div class=\"aux\"><button id=\"guide\">Инструктаж</button><button id=\"import\">Загрузить DUNE.PAK</button></div>\n <input type=\"file\" id=\"assets\" multiple hidden><div id=\"loadinfo\">Своя графика · DOS-файлы остаются на устройстве</div>\n </section>\n</main>\n<main id=\"game\" hidden>\n <header>\n  <b class=\"brand\">SPICE <em>STRIKE</em></b>\n  <div class=\"cash\"><span class=\"gem\"></span><strong id=\"cash\"></strong> <small id=\"rate\"></small></div>\n  <div class=\"wave\" id=\"wave\"></div>\n  <div id=\"clock\"></div>\n  <button class=\"vision\" aria-label=\"Переключить DOS или 3D\" type=\"button\">DOS / 3D</button><button id=\"speed\">1×</button>\n  <button id=\"pause\" aria-label=\"Пауза\">Ⅱ</button>\n </header>\n <section id=\"left\">\n  <button id=\"foe\" class=\"strip\" aria-label=\"К базе соперника\"></button>\n  <div id=\"arena\"><div id=\"viewport\"><canvas width=\"288\" height=\"576\" id=\"map\"></canvas></div></div>\n  <button id=\"friend\" class=\"strip\" aria-label=\"К своей базе\"></button>\n  <div class=\"report\"><div id=\"intel\"></div><div id=\"tip\"></div></div><div id=\"commands\"><button id=\"order\">Заказ</button><button id=\"focusMid\">Центр</button><button id=\"formation\">Строй</button></div>\n </section>\n <section id=\"deck\">\n  <div id=\"income\"></div><nav><button id=\"army\">Армия</button><button id=\"port\">Космопорт</button><button id=\"tier\"></button><button id=\"deploy\">Строй</button></nav>\n  <div id=\"cards\"></div>\n  <div id=\"details\"></div>\n  <div id=\"gridlabel\"><span>↑ ФРОНТ</span><strong id=\"gridname\">ФОРМАЦИЯ</strong><span>ТЫЛ ↓</span></div>\n  <div id=\"grid\"></div>\n </section>\n</main>\n<div id=\"visionNotice\" role=\"status\" hidden></div><div id=\"overlay\" hidden><section id=\"dialog\" role=\"dialog\" aria-modal=\"true\"></section></div>\n":"<main id=\"menu\">\n <section id=\"cover\"><img id=\"poster\" alt=\"Arrakis · Desert battle\"></section><section class=\"setup\"><div class=\"headrow\"><strong>SPICE STRIKE</strong><button id=\"herald\" hidden>Crests</button><button class=\"vision\" aria-label=\"Switch graphics\" type=\"button\">DOS / 3D</button></div><div class=\"eyebrow\">SPICE STRIKE · DOS / 3D &nbsp; // &nbsp; CHOOSE HOUSE</div>\n <div id=\"houses\"></div>\n <div class=\"options\"><label>Market seed <input id=\"seed\" inputmode=\"numeric\" type=\"number\" min=\"0\" max=\"65535\" value=\"1483\"></label><button id=\"shuffle\" aria-label=\"New seed\">⟳</button>\n <label class=\"watch\"><input type=\"checkbox\" id=\"watch\"> Bot × bot</label></div>\n <button class=\"primary\" id=\"play\">START BATTLE</button>\n <div class=\"aux\"><button id=\"guide\">How to play</button><button id=\"import\">Load DUNE.PAK</button></div>\n <input type=\"file\" id=\"assets\" multiple hidden><div id=\"loadinfo\">Original art · DOS files stay on this device</div>\n </section>\n</main>\n<main id=\"game\" hidden>\n <header>\n  <b class=\"brand\">SPICE <em>STRIKE</em></b>\n  <div class=\"cash\"><span class=\"gem\"></span><strong id=\"cash\"></strong> <small id=\"rate\"></small></div>\n  <div class=\"wave\" id=\"wave\"></div>\n  <div id=\"clock\"></div>\n  <button class=\"vision\" aria-label=\"Switch graphics\" type=\"button\">DOS / 3D</button><button id=\"speed\">1×</button>\n  <button id=\"pause\" aria-label=\"Pause\">Ⅱ</button>\n </header>\n <section id=\"left\">\n  <button id=\"foe\" class=\"strip\" aria-label=\"Enemy base\"></button>\n  <div id=\"arena\"><div id=\"viewport\"><canvas width=\"288\" height=\"576\" id=\"map\"></canvas></div></div>\n  <button id=\"friend\" class=\"strip\" aria-label=\"Your base\"></button>\n  <div class=\"report\"><div id=\"intel\"></div><div id=\"tip\"></div></div><div id=\"commands\"><button id=\"order\">Order</button><button id=\"focusMid\">Center</button><button id=\"formation\">Formation</button></div>\n </section>\n <section id=\"deck\">\n  <div id=\"income\"></div><nav><button id=\"army\">Army</button><button id=\"port\">Starport</button><button id=\"tier\"></button><button id=\"deploy\">Formation</button></nav>\n  <div id=\"cards\"></div>\n  <div id=\"details\"></div>\n  <div id=\"gridlabel\"><span>↑ FRONT</span><strong id=\"gridname\">FORMATION</strong><span>REAR ↓</span></div>\n  <div id=\"grid\"></div>\n </section>\n</main>\n<div id=\"visionNotice\" role=\"status\" hidden></div><div id=\"overlay\" hidden><section id=\"dialog\" role=\"dialog\" aria-modal=\"true\"></section></div>\n");
 document.getElementById('speed').setAttribute('aria-label',RU?'Скорость боя':'Battle speed');
 document.getElementById('map').setAttribute('aria-label',RU?'Поле боя':'Battlefield');
+function mix(z,s){let x=(z+s*65536+1)>>>0;x=Math.imul(x^x>>>16,0x7feb352d);x=Math.imul(x^x>>>15,0x846ca68b);return (x^x>>>16)>>>0}
+
 const houses=[(RU?"Атрейдесы":"Atreides"),(RU?"Харконнены":"Harkonnen"),(RU?"Ордосы":"Ordos")];
 // name, buildCredits, hitpoints, base range, class, damage, shot interval in ticks, description
 // movingSpeedFactor, groundSpriteID, turretSpriteID and ObjectInfo icon
@@ -6202,9 +6253,9 @@ const data=[
  [(RU?"Девастатор":"Devastator"),800,400,5,2,60,14,(RU?"Подрыв по нажатию или при гибели. Задевает своих.":"Detonates on command or death. Hits allies.")],
  [(RU?"Девиатор":"Deviator"),750,120,7,3,60,15,(RU?"Газ глушит технику и наносит урон.":"Gas stuns and damages vehicles.")],
  [(RU?"Трайк":"Trike"),150,100,3,1,13,8,(RU?"Быстрая атака на пехоту.":"Fast anti-infantry attack.")],
- [(RU?"Рейдер":"Raider Trike"),150,80,3,1,12,7,(RU?"Самый быстрый. Лёгкая броня.":"Highest speed. Light armor.")],
+ [(RU?"Рейдер":"Raider Trike"),150,100,3,1,12,7,(RU?"Самый быстрый. Лёгкая броня.":"Highest speed. Light armor.")],
  [(RU?"Осадный":"Siege Tank"),600,300,5,2,23,7,(RU?"Сдвоенные пушки против танков.":"Twin cannons counter tanks.")],
- [(RU?"Отряд WOR":"Troopers"),200,110,5,0,16,13,(RU?"Ракетная пехота против брони.":"A squad with anti-armor rockets.")]
+ [(RU?"Отряд WOR":"Troopers"),200,110,4,0,16,13,(RU?"Ракетная пехота против брони.":"A squad with anti-armor rockets.")]
 ].map(([name,cost,hp,r,kind,dmg,cd,info],id)=>({name,cost,hp,r:r*16+33,kind,dmg,cd,info,id,speed:dosStats[id][0],tier:[1,1,1,2,2,3,3,3,1,1,2,1][id]}));
 const tiers=[null,[480,750],[760,2100]], LIMIT=7200, WAVE=250, DELAY=300;
 const types=[4,3,10,8,2],market=[8,2,3,4,10];
@@ -6225,7 +6276,7 @@ function quotes(seed,minute){
 function start(seed=42,h=0,auto=false,enemy=(h+1)%3){
  const g={seed,t:0,next:120,wave:0,done:null,paused:false,units:[],queue:[],shots:[],tracks:new Map(),owner:2,fx:[],notes:[],sides:[],prices:quotes(seed,0),restock:rng(seed^17897),id:0};
  for(let s=0;s<2;s++){
-  const house=s?enemy:h,rand=rng(seed*991+s*18437+house*444);
+  const house=s?enemy:h,rand=rng(mix(seed,s));
   const p={s,house,auto:s===1||auto,cash:450,earned:0,harvest:1,delivery:0,again:0,midCash:0,tier:1,research:0,grid:Array(20).fill(null),stock:range(12).map(i=>types.includes(i)?1+Math.floor(rng(seed*31+i*79171)()*2):0),spent:0,kills:0,
     rand,seen:Array(20).fill(null),last:null,opening:Math.floor(rand()*3),
     forts:[{x:0,y:s?330:670,hp:1450,max:1450,cd:0,s,fort:1},{x:0,y:s?58:942,hp:2450,max:2450,cd:0,s,fort:2}]};
@@ -6264,24 +6315,43 @@ function counts(slots){
  for(const u of slots)if(u)n[u.id]++;return n
 }
 function bot(g,p){
+ const mood=p.mood||0;
  const e=counts(p.seen),n=counts(p.grid),size=p.grid.filter(Boolean).length;
- if((p.harvest===1&&size>=5&&g.t>=650||p.harvest===2&&size>=10&&g.t>=2250)&&g.t<4200&&g.t>=p.again){
+ if((p.harvest===1&&size>=(mood===2?3:5)&&g.t>=[650,1280,320,900,650][mood]||p.harvest===2&&size>=(mood===2?6:10)&&g.t>=[2250,3000,1500,2650,2250][mood])&&g.t<4200&&g.t>=p.again){
    harvester(g,p);return
  }
  const tech=tiers[p.tier];
- if(tech&&g.t>=tech[1]&&size>=(p.tier===1?6:11)){
+ if(tech&&g.t>=tech[1]&&size>=(p.tier===1?[6,8,6,5,6][mood]:[11,14,11,8,11][mood])){
   if(p.cash>=tech[0])upgrade(g,p);
   return
  }
  const lanes=range(5).map(j=>p.seen.filter((u,i)=>u&&i%5===j).length);
  if(size===20){
   if(p.tier!==3||p.cash<data[p.house+5].cost||n[p.house+5]>=3)return;
-  const cheap=p.grid.findIndex(u=>!u.eta&&data[u.id].cost<=150);if(cheap<0)return;sell(g,p,cheap)
+  const cheap=p.grid.findIndex(u=>!u.eta&&data[u.id].cost<=150);if(cheap<0)return;sell(g,p,cheap);purchase(g,p,p.house+5,cheap);return
  }
  const soft=e[0]+e[1]+e[11],armor=e[3]+e[6]+e[10],light=e[2]+e[8]+e[9];
  let scores=[2.6+e[1]*.25,1.6+armor*.66,2+soft*.5,3+light*.95,2+(soft+e[4])*.45,5,5,5,1.9+soft*.7,1.9+soft*.65,1.6+armor*.52,1.4+armor*.58];
- scores[roster(p.house)[p.opening]]+=g.wave<4?3:.35;
- const offer=i=>p.stock[i]>0&&g.prices[i]<=data[i].cost*.8&&g.wave>0&&g.t<LIMIT-500;
+ 
+ if(mood===0)scores[roster(p.house)[p.opening]]+=g.wave<4?3:.35;
+ if(mood===1){
+  for(const id of [8,2,9])scores[id]*=g.wave<5?1.24:1.04;
+  scores[2]+=size===0?.8:0;scores[3]*=1.16;
+ }
+ if(mood===2){
+  for(const id of types)if(p.stock[id]&&g.prices[id]<=data[id].cost*.9&&g.wave>0)scores[id]*=1.65;
+  scores[roster(p.house)[p.opening]]+=size<2?2:0;
+ }
+ if(mood===3){
+  scores[2]+=size<3?2:0;
+  scores[3]*=1.35;scores[10]*=1.3;scores[p.house+5]*=1.5;
+ }
+ if(mood===4){
+  if(g.wave<1)scores[roster(p.house)[p.opening]]+=2;
+  for(const i of [1,11,10])scores[i]+=armor*.7;
+  scores[2]+=soft*.9;scores[3]+=light*1.35;scores[4]+=soft*.45+e[4]*.6;
+ }
+ const offer=i=>p.stock[i]>0&&g.prices[i]<=data[i].cost*(mood===2?.90:mood===1?.60:.80)&&g.wave>0&&g.t<LIMIT-500;
  const ids=[...new Set([...roster(p.house),...market.filter(offer)])].filter(i=>p.tier>=data[i].tier);
  const values=ids.map(id=>scores[id]*(.8+.4*p.rand())/(n[id]+1)**.96);
  const id=ids[values.indexOf(Math.max(...values))],port=offer(id);
@@ -6289,7 +6359,7 @@ function bot(g,p){
  const choices=range(20).filter(i=>!p.grid[i]).map(i=>{
   const lane=i%5,front=[0,2,3,6,8,9,10].includes(id),depth=Math.floor(i/5);
   const own=p.grid.filter((u,j)=>u&&j%5===lane).length;
-  return {i,v:(front?3-depth:depth)*1.5+lanes[lane]*.65-own*1.35+p.rand()}
+  return {i,v:(front?3-depth:depth)*1.5+lanes[lane]*(mood===4?.95:mood===1?.4:.65)-own*1.35+p.rand()}
  });
  choices.sort((a,b)=>b.v-a.v);purchase(g,p,id,choices[0].i,port)
 }
@@ -6507,7 +6577,7 @@ function battle(g){
   if(u.hits){u.hp=Math.max(0,u.hp-u.hits);u.hits=0;
    if(u.hp===0){if(!u.blast)fx(g,u,u,10);if(!u.fort)g.sides[1-u.s].kills++;
     if(u.fort===1){
-     const winner=g.sides[1-u.s];winner.cash+=200;winner.earned+=200;
+     const winner=g.sides[1-u.s];winner.cash+=200;winner.earned+=200;if(winner.forts[0].hp)g.sides[u.s].reserve=g.t+90;
      note(g,g.sides[0],u.s?(RU?"Турель врага уничтожена · +200":"Enemy turret destroyed · +200"):(RU?"Ваша турель уничтожена!":"Your turret fell!"))
     }}
   }
@@ -6522,14 +6592,14 @@ function battle(g){
 }
 function tick(g){
  if(g.paused||g.done!==null)return;
- g.t++;
+ g.t++;if(g.t>4800&&g.t%10===0)for(const p of g.sides){const f=p.forts[0];if(!f.hp&&g.owner!==p.s&&g.owner!==2&&g.units.some(o=>o.s!==p.s&&(p.s?o.y<500:o.y>500))){p.forts[1].hp=Math.max(0,p.forts[1].hp-18);p.siegeTick=g.t}}
  g.notes=g.notes.filter(a=>a.until>g.t);g.fx=g.fx.filter(a=>g.t-a.t<18);
  if(g.t%600===0)g.prices=quotes(g.seed,g.t/600);
  if(g.t%300===0){const id=types[Math.floor(g.restock()*types.length)];for(const p of g.sides)p.stock[id]=Math.min(10,p.stock[id]+1)}
  for(const p of g.sides){
   if(p.delivery&&g.t>=p.delivery){p.delivery=0;p.harvest++;note(g,p,(RU?"Харвестер на линии · +1/с":"Harvester online · +1/s"))}
   if(g.t%10===0){
-   const center=control(g)===p.s?2:0,amount=8+p.harvest+center;
+   const center=control(g)===p.s?(g.units.some(o=>o.s===p.s&&(p.s?o.y>500:o.y<500))?2:1):0,amount=8+p.harvest+center;
    p.cash+=amount;p.earned+=amount;p.midCash+=center
   }
   if(p.research&&p.research<=g.t){
@@ -6540,7 +6610,7 @@ function tick(g){
   if(p.auto&&(g.t%40===0||g.t===1))for(let j=0;j<4;j++)bot(g,p)
  }
  if(g.t===4800)note(g,g.sides[0],(RU?"Штурм · урон зданиям вырос в 4 раза":"Assault · 4× damage to structures"));
- if(g.t===g.next)spawn(g);
+ for(const p of g.sides)if(p.reserve===g.t)p.grid.forEach((v,i)=>{if(v&&!v.eta)g.queue.push({s:p.s,id:v.id,slot:i,uid:++g.id})});if(g.t===g.next)spawn(g);
  battle(g)
 }
 
@@ -7107,7 +7177,7 @@ const crests=[
  '<path d="M7 17L31 4l21 13-7 8-18-9-8 5 30 12 3 10-24 13-21-13 9-7 16 8 7-5-30-12z"/>'
 ];
 $('houses').innerHTML=houses.map((name,i)=>'<button data-home="'+i+'"><svg viewBox="0 0 60 60" fill="'+[teal,red,'#b3d873'][i]+'">'+crests[i]+'</svg><div><b>'+name+'</b><small>'+[(RU?"Соник · пробивает строй":"Sonic Tank · pierces ranks"),(RU?"Девастатор · цепной взрыв":"Devastator · chain reaction"),(RU?"Девиатор · газ против техники":"Deviator · anti-vehicle gas")][i]+'</small></div></button>').join('');
-function selectHouse(i){house=i;showHouse(i);[...$('houses').children].forEach((el,j)=>{el.classList.toggle('picked',i===j);el.setAttribute('aria-pressed',String(i===j))})}
+function selectHouse(i){house=i;if(!rivalPicked)rival.value=String((i+1)%3);showHouse(i);[...$('houses').children].forEach((el,j)=>{el.classList.toggle('picked',i===j);el.setAttribute('aria-pressed',String(i===j))})}
 function paintCPS(bytes,pal){
  const v=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
  if(v.getUint16(0,true)+2!==bytes.length||v.getUint16(2,true)!==4||v.getUint32(4,true)!==64000||v.getUint16(8,true)!==0||pal.length!==768)throw Error('DOS CPS');
@@ -7236,6 +7306,48 @@ function drawField(canvas,g,frac){
 }
 for(let b of switchers)b.onclick=toggleView;
 modes();
+
+
+// Profile draws are independent of Starport quotes and the per-side tactical RNG.
+const stylesAI=RU?['Тактик','Рейдер','Интендант','Броневик','Разведчик']:['Tactician','Raider','Quartermaster','Armour','Scout'];
+const plansAI=RU?['Меняет состав по последней волне.','Бросает лёгкую технику на свободные линии.','Рано покупает харвестеры и ловит скидки.','Копит на тяжёлую технику и T3.','Ищет уязвимости в составе и построении.']:['Adapts to the last wave.','Pushes open lanes with light vehicles.','Orders early harvesters and hunts for discounts.','Invests in armour and early T3.','Targets weak points in the enemy formation.'];
+function rollAI(){
+ const draw=new Uint8Array(1);
+ do{crypto.getRandomValues(draw)}while(draw[0]===255);
+ return draw[0]%5
+}
+function matchStart(seed,home,spectate,enemy){
+ const g=start(seed,home,spectate,enemy);
+ for(const p of g.sides)if(p.auto)p.mood=rollAI();
+ return g
+}
+function frontBriefing(g){
+ return g.sides.filter(a=>a.auto).map(a=>'<p><em>'+(a.s?'↑ ':'↓ ')+houses[a.house]+' · '+stylesAI[a.mood]+'</em><br>'+plansAI[a.mood]+'</p>').join('')
+}
+function claimBonus(g){
+ if(g.owner===2)return 0;
+ return g.units.some(u=>u.s===g.owner&&(u.s?u.y>500:u.y<500))?2:1
+}
+function frontStatus(g){
+ const r=g.sides.find(p=>p.reserve&&g.t<p.reserve+35);
+ if(r){
+  const who=r.s?(RU?'Враг':'Enemy'):(RU?'Союзники':'Allies');
+  return who+(r.reserve>g.t?(RU?' · резерв через ':' · reserves in ')+sec(r.reserve-g.t)+(RU?'с':'s'):(RU?' · резерв вызван':' · reserves called'))
+ }
+ const p=g.sides.find(a=>a.siegeTick&&g.t-a.siegeTick<10)
+ if(p)return (p.s?(RU?'База врага':'Enemy base'):(RU?'Наша база':'Our base'))+(RU?' · осада −18 HP/с':' · siege −18 HP/s');
+ return ''
+}
+const frontLine=document.createElement('label');
+frontLine.id='frontLine';
+frontLine.htmlFor='rival';
+frontLine.innerHTML=(RU?'Враг':'Enemy')+'<select id="rival" aria-label="'+(RU?'Дом противника':'Enemy house')+'">'+houses.map((n,i)=>'<option value="'+i+'">'+n+'</option>').join('')+'</select><small>'+(RU?'Случайная тактика':'Random tactics')+'</small>';
+$('play').before(frontLine);
+const rival=$('rival');
+let rivalPicked=false;
+rival.onchange=()=>{rivalPicked=true};
+document.querySelector('#menu .headrow strong').insertAdjacentHTML('beforeend','<small>'+(RU?'РУБЕЖ':'FRONT')+'</small>');
+document.title='Spice Strike · '+(RU?'Рубеж':'Front');
 
 selectHouse(0);
 $('import').onclick=()=>$('assets').click();
@@ -7390,7 +7502,7 @@ const commandRefresh=(()=>{
    const b=$(a.s?'foe':'friend');b.dataset.h=a.house;
    for(let i=0;i<2;i++){
     let f=a.forts[1-i],cell=b.children[i+1];
-    cell.style.setProperty('--hp',100*f.hp/f.max+'%');cell.classList.toggle('critical',f.hp<f.max*.32)
+    cell.classList.toggle('underSiege',i===0&&!!a.siegeTick&&g.t-a.siegeTick<10);cell.style.setProperty('--hp',100*f.hp/f.max+'%');cell.classList.toggle('critical',f.hp<f.max*.32)
    }
   }
   meter($('mine'),p.delivery?1-(p.delivery-g.t)/300:0);
@@ -7424,7 +7536,7 @@ function modal(text,buttons){
 }
 function closeModal(){$('overlay').hidden=true}
 function guide(back){
- modal((RU?"<h2>Приказ на бой</h2><p><em>1. Ваш дом внизу.</em> На телефоне открой «Заказ». Нажми карточку, затем + в строю. Нажми ту же кнопку панели ещё раз, чтобы свернуть её. Перетаскивай поле. Приближай колёсиком, щипком или двойным кликом. Поворачивай камеру с Shift. Нажми на строку Дома, центр или радар для перехода. Кнопка с прицелом вернёт автоматическую камеру. Сверху сетки передовой ряд. Нажми бойца и другое место для перестановки. До первого боя продажа возвращает 100%, после — 70%.</p><p><em>2. Волна каждые 25 с.</em> Состав остаётся в строю, бойцы старых волн продолжают бой. Подведи подкрепление, пробей турель (+200) и вооружённую базу. С 8:00 урон по постройкам вчетверо выше. В 12:00 сравнивается прочность зданий, затем число уничтоженных отрядов.</p><p><em>3. Добыча.</em> База даёт 8/с. Каждый харвестер даёт 1/с независимо от анимации. Закажи ещё два по 240, интервал 90 с. Новый начнёт работу через 30 с. Переход за центр красит линию и даёт +2/с до встречного перехода, даже если на поле пусто.</p><p><em>4. Снабжение.</em> Фабрика пополняет строй сразу. Космопорт меняет цены раз в минуту и пополняет одну позицию каждые 30 с. Доставка через 30 с. Исследование T2 с 1:15 за 480, T3 с 3:30 за 760. Время исследования 15 с.</p><p>Нажми своего Девастатора на поле, чтобы запустить самоуничтожение. Взрыв задевает и союзников.</p><p>Кнопка DOS / 3D меняет вид без перезапуска. Модели из «Арракис · Большой эрг».</p><p>Клавиши 1–8 · выбор, стрелки и Enter · строй, Q · порт, T · тир, X · скорость, пробел · пауза.</p><small>Неофициальный проект · GPL-2.0 · Dune Dynasty / OpenDUNE. Можно подключить локальный DUNE.PAK из установленной DOS-игры. Никогда не выбирай установщик.</small>":"<h2>Battle orders</h2><p><em>1. Your base is at the bottom.</em> On a phone tap Order. Select a unit and tap + in Formation. Tap the same panel button to close it. Drag the field. Zoom with the wheel, pinch or double-click. Drag with Shift to rotate. Tap a house, Center or the radar to jump. The crosshair resumes the automatic camera. The top row leads. Tap a unit and another slot to swap. Sell before first deployment for a full refund, then for 70%.</p><p><em>2. Waves every 25 seconds.</em> Your formation repeats. Survivors keep fighting. Reinforce them to break the turret (+200) and armed base. Damage to buildings quadruples at 8:00. At 12:00 remaining building health decides the winner, then kills.</p><p><em>3. Mining.</em> The base earns 8/s and each harvester adds 1/s regardless of its animation. Buy two more at 240 each, 90 seconds apart. Each starts after 30 seconds. Cross the center to claim +2/s until the enemy crosses back, even if the field empties.</p><p><em>4. Supply.</em> The factory adds units instantly. Starport prices change every minute. One item restocks every 30 seconds. Delivery takes 30 seconds. T2 costs 480 from 1:15 and T3 costs 760 from 3:30. Research takes 15 seconds.</p><p>Tap a friendly Devastator to self-destruct. The blast hurts allies too.</p><p>Switch graphics without restarting. Models from Arrakis · The Great Erg.</p><p>Keys 1–8 select units. Use arrows and Enter for formation, Q for Starport, T for research, X for speed and Space to pause.</p><small>Unofficial project · GPL-2.0 · Dune Dynasty / OpenDUNE. You can load DUNE.PAK from your own DOS installation. Never select an installer.</small>"),[[(RU?"Понятно":"Got it"),back,'primary']])
+ modal((RU?"<h2>Приказ на бой</h2><p><em>1. Ваш дом внизу.</em> На телефоне открой «Заказ». Нажми карточку, затем + в строю. Нажми ту же кнопку панели ещё раз, чтобы свернуть её. Перетаскивай поле. Приближай колёсиком, щипком или двойным кликом. Поворачивай камеру с Shift. Нажми на строку Дома, центр или радар для перехода. Кнопка с прицелом вернёт автоматическую камеру. Сверху сетки передовой ряд. Нажми бойца и другое место для перестановки. До первого боя продажа возвращает 100%, после — 70%.</p><p><em>2. Волна каждые 25 с.</em> Состав остаётся в строю, бойцы старых волн продолжают бой. Подведи подкрепление, пробей турель (+200) и вооружённую базу. Через 9 секунд после падения первой турели её защитник получает резервную волну из готового строя. С 8:00 урон по зданиям вчетверо выше. База без турели теряет ещё 18 HP/с, если противник держит центр и его бойцы за линией. В 12:00 сравнивается прочность зданий, затем число уничтоженных отрядов.</p><p><em>3. Добыча.</em> База даёт 8/с. Каждый харвестер даёт 1/с независимо от анимации. Закажи ещё два по 240, интервал 90 с. Новый начнёт работу через 30 с. Переход за центр красит линию. Её владелец получает +1/с до встречного перехода и ещё +1/с, пока хотя бы один его боец за линией.</p><p><em>4. Снабжение.</em> Фабрика пополняет строй сразу. Космопорт меняет цены раз в минуту и пополняет одну позицию каждые 30 с. Доставка через 30 с. Исследование T2 с 1:15 за 480, T3 с 3:30 за 760. Время исследования 15 с.</p><p><em>5. Тактика.</em> Каждый бот получает один из пяти характеров на весь бой. На паузе видно, как он играет. При реванше характер выбирается заново, код рынка сохраняется.</p><p>Нажми своего Девастатора на поле, чтобы запустить самоуничтожение. Взрыв задевает и союзников.</p><p>Кнопка DOS / 3D меняет вид без перезапуска. Модели из «Арракис · Большой эрг».</p><p>Клавиши 1–8 · выбор, стрелки и Enter · строй, Q · порт, T · тир, X · скорость, пробел · пауза.</p><small>Неофициальный проект · GPL-2.0 · Dune Dynasty / OpenDUNE. Можно подключить локальный DUNE.PAK из установленной DOS-игры. Никогда не выбирай установщик.</small>":"<h2>Battle orders</h2><p><em>1. Your base is at the bottom.</em> On a phone tap Order. Select a unit and tap + in Formation. Tap the same panel button to close it. Drag the field. Zoom with the wheel, pinch or double-click. Drag with Shift to rotate. Tap a house, Center or the radar to jump. The crosshair resumes the automatic camera. The top row leads. Tap a unit and another slot to swap. Sell before first deployment for a full refund, then for 70%.</p><p><em>2. Waves every 25 seconds.</em> Your formation repeats. Survivors keep fighting. Reinforce them to break the turret (+200) and armed base. The first side to lose a turret gets an extra wave from its ready formation 9 seconds later. Damage to buildings quadruples at 8:00. An exposed base then loses another 18 HP/s when the enemy controls mid with troops across the line. At 12:00 remaining building health decides the winner, then kills.</p><p><em>3. Mining.</em> The base earns 8/s and each harvester adds 1/s regardless of its animation. Buy two more at 240 each, 90 seconds apart. Each starts after 30 seconds. Cross mid to lock in +1/s until the enemy crosses back. Earn another +1/s while you have troops beyond mid.</p><p><em>4. Supply.</em> The factory adds units instantly. Starport prices change every minute. One item restocks every 30 seconds. Delivery takes 30 seconds. T2 costs 480 from 1:15 and T3 costs 760 from 3:30. Research takes 15 seconds.</p><p><em>5. Tactics.</em> Each bot draws one of five styles for the entire match. Pause to read its strategy. Rematches reroll the styles and keep the market seed.</p><p>Tap a friendly Devastator to self-destruct. The blast hurts allies too.</p><p>Switch graphics without restarting. Models from Arrakis · The Great Erg.</p><p>Keys 1–8 select units. Use arrows and Enter for formation, Q for Starport, T for research, X for speed and Space to pause.</p><small>Unofficial project · GPL-2.0 · Dune Dynasty / OpenDUNE. You can load DUNE.PAK from your own DOS installation. Never select an installer.</small>"),[[(RU?"Понятно":"Got it"),back,'primary']])
 }
 $('guide').onclick=()=>guide(closeModal);
 function openMenu(){
@@ -7521,7 +7633,7 @@ async function begin(){
 
  const seed=Math.max(0,Math.min(65535,Math.floor(+$('seed').value||0)));
  $('seed').value=seed;
- game=start(seed,house,$('watch').checked);mode=false;pick=2;from=-1;speed=1;acc=0;lastFrame=0;message='';until=0;
+ game=matchStart(seed,house,$('watch').checked,+rival.value);mode=false;pick=2;from=-1;speed=1;acc=0;lastFrame=0;message='';until=0;
  waiting=!game.sides[0].auto;closeModal();$('game').hidden=false;$('menu').hidden=true;
  prepareArt();deploy(false);catalog();
  $('grid').innerHTML=range(20).map(i=>'<button class="slot" data-slot="'+i+'">+</button>').join('');
@@ -7533,14 +7645,14 @@ function resume(){game.paused=false;lastFrame=0;closeModal();render()}
 function pause(){
  if(!game||game.done!==null)return;
  game.paused=true;
- modal((RU?"<div class=\"eyebrow\">КОД РЫНКА &nbsp; ":"<div class=\"eyebrow\">MARKET SEED &nbsp; ")+game.seed+(RU?"</div><h2>Пауза · ":"</div><h2>Paused · ")+time(game.t)+(RU?"</h2><p>Волна ":"</h2><p>Wave ")+(game.wave+1)+(RU?" через ":" in ")+sec(game.next-game.t)+(RU?" с. Таймеры и добыча остановлены.</p>":"s. Timers and mining are paused.</p>"),[[(RU?"Продолжить":"Resume"),resume,'primary'],[(RU?"Как играть":"How to play"),()=>guide(pause)],[(RU?"Завершить матч":"End match"),()=>modal((RU?"<h2>Выйти из боя?</h2><p>Прогресс матча будет потерян.</p>":"<h2>Leave battle?</h2><p>You will lose this match.</p>"),[[(RU?"Остаться":"Stay"),resume,'primary'],[(RU?"Выйти":"Leave"),openMenu]])]])
+ modal((RU?"<div class=\"eyebrow\">КОД РЫНКА &nbsp; ":"<div class=\"eyebrow\">MARKET SEED &nbsp; ")+game.seed+(RU?"</div><h2>Пауза · ":"</div><h2>Paused · ")+time(game.t)+(RU?"</h2><p>Волна ":"</h2><p>Wave ")+(game.wave+1)+(RU?" через ":" in ")+sec(game.next-game.t)+(RU?" с. Таймеры и добыча остановлены.</p>":"s. Timers and mining are paused.</p>")+frontBriefing(game),[[(RU?"Продолжить":"Resume"),resume,'primary'],[(RU?"Как играть":"How to play"),()=>guide(pause)],[(RU?"Завершить матч":"End match"),()=>modal((RU?"<h2>Выйти из боя?</h2><p>Прогресс матча будет потерян.</p>":"<h2>Leave battle?</h2><p>You will lose this match.</p>"),[[(RU?"Остаться":"Stay"),resume,'primary'],[(RU?"Выйти":"Leave"),openMenu]])]])
 }
 $('pause').onclick=pause;
 document.addEventListener('visibilitychange',()=>{lastFrame=0;if(document.hidden&&game&&!game.paused)pause()});
 window.addEventListener('pagehide',()=>{if(game&&!game.paused)pause()});
 function finish(){
  const g=game,p=g.sides[0],e=g.sides[1];
- modal('<div class="eyebrow">'+time(g.t)+(RU?" &nbsp; / &nbsp; ВОЛН ":" &nbsp; / &nbsp; WAVES ")+g.wave+'</div><h2>'+(g.done===2?(RU?"Ничья":"Draw"):p.auto?(RU?"Победа · ":"Winner · ")+houses[g.sides[g.done].house]:g.done===0?(RU?"Победа":"Victory"):(RU?"Поражение":"Defeat"))+'</h2><p>'+(g.t>=LIMIT?(RU?"Истекло время. Сравнение зданий и потерь.":"Time up. Buildings and losses decide the result."):(RU?"База разрушена.":"Base destroyed."))+'</p>'+g.sides.map(a=>'<p><b style="color:'+colors[a.s]+'">'+houses[a.house]+'</b> · T'+a.tier+(RU?"<br>Здания ":"<br>Buildings ")+Math.round(a.forts[0].hp+a.forts[1].hp)+(RU?" / 3900 · Уничтожено ":" / 3900 · Kills ")+a.kills+'</p>').join('')+'<p>'+advice(g,g.done===0?e:p)+'</p>',[[(RU?"Реванш":"Rematch"),begin,'primary'],[(RU?"Выбор дома":"Choose house"),openMenu]])
+ modal('<div class="eyebrow">'+time(g.t)+(RU?" &nbsp; / &nbsp; ВОЛН ":" &nbsp; / &nbsp; WAVES ")+g.wave+'</div><h2>'+(g.done===2?(RU?"Ничья":"Draw"):p.auto?(RU?"Победа · ":"Winner · ")+houses[g.sides[g.done].house]:g.done===0?(RU?"Победа":"Victory"):(RU?"Поражение":"Defeat"))+'</h2><p>'+(g.t>=LIMIT?(RU?"Истекло время. Сравнение зданий и потерь.":"Time up. Buildings and losses decide the result."):(RU?"База разрушена.":"Base destroyed."))+'</p>'+g.sides.map(a=>'<p><b style="color:'+colors[a.s]+'">'+houses[a.house]+(a.auto?' · '+stylesAI[a.mood]:'')+'</b> · T'+a.tier+(RU?"<br>Здания ":"<br>Buildings ")+Math.round(a.forts[0].hp+a.forts[1].hp)+(RU?" / 3900 · Уничтожено ":" / 3900 · Kills ")+a.kills+'</p>').join('')+'<p>'+advice(g,g.done===0?e:p)+'</p>',[[(RU?"Реванш":"Rematch"),begin,'primary'],[(RU?"Выбор дома":"Choose house"),openMenu]])
 }
 $('speed').onclick=()=>{speed=({1:2,2:4,4:8,8:1})[speed];render()};
 function deploy(active){$('deck').classList.toggle("deploy",active);$("deploy").classList.toggle("sel",active)}
@@ -7586,16 +7698,23 @@ function advice(g,p){
  return (RU?"Враг · ":"Enemy · ")+data[id].name+' ×'+n[id]+(RU?"   /   потери врага ":"   /   enemy losses ")+p.kills
 }
 function render(){
- const g=game,p=g.sides[0],d=data[pick],price=mode?g.prices[pick]:d.cost,mid=control(g);
- set('focusMid',mid===2?(RU?"Центр · 0":"Center · 0"):mid===0?(RU?"Центр +2":"Center +2"):(RU?"Враг +2":"Enemy +2"));
+ const g=game,p=g.sides[0],d=data[pick],price=mode?g.prices[pick]:d.cost,mid=control(g),bonus=claimBonus(g);
+ set('focusMid',mid===2?(RU?"Центр · 0":"Center · 0"):(mid===0?(RU?"Центр +":"Center +"):(RU?"Враг +":"Enemy +"))+bonus);
  $('focusMid').style.color=colors[mid]||'#ffebaf';
- set('cash',String(p.cash));set('rate','+'+(8+p.harvest+(mid===0?2:0))+(RU?"/с":"/s"));set('wave',(RU?"ВОЛНА ":"WAVE ")+(g.wave+1)+' <b>'+sec(g.next-g.t)+(RU?"с</b>":"s</b>"));set('clock',time(g.t));set('speed',speed+'×');
+ set('cash',String(p.cash));set('rate','+'+(8+p.harvest+(mid===0?bonus:0))+(RU?"/с":"/s"));set('wave',(RU?"ВОЛНА ":"WAVE ")+(g.wave+1)+' <b>'+sec(g.next-g.t)+(RU?"с</b>":"s</b>"));set('clock',time(g.t));set('speed',speed+'×');
  for(let a of g.sides){
   let id=a.s?'foe':'friend';$(id).style.color=colors[a.s];
-  set(id,'<b>'+''+houses[a.house]+' T'+a.tier+(RU?"</b><span>БАЗА ":"</b><span>BASE ")+Math.ceil(a.forts[1].hp)+(RU?"</span><span>ПУШКА ":"</span><span>GUN ")+Math.ceil(a.forts[0].hp)+'</span>')
+  const ai=a.auto?stylesAI[a.mood]:'';
+  const display=houses[a.house]+' T'+a.tier;
+  const desc=display+(ai?' · '+ai:'');
+  if($(id).dataset.team!==desc){
+   $(id).dataset.team=desc;$(id).setAttribute('aria-label',(a.s?(RU?'К врагу':'Enemy base'):(RU?'К своей базе':'Friendly base'))+' · '+desc);
+   $(id).title=ai?ai+' · '+plansAI[a.mood]:display
+  }
+  set(id,'<b><i>'+display+(ai?'<small>'+ai+'</small>':'')+'</i>'+(RU?"</b><span>БАЗА ":"</b><span>BASE ")+Math.ceil(a.forts[1].hp)+(RU?"</span><span>ПУШКА ":"</span><span>GUN ")+Math.ceil(a.forts[0].hp)+'</span>')
  }
- set('income',(RU?"База +8 &nbsp; Харв. +":"Base +8 &nbsp; Harvest +")+p.harvest+' &nbsp; <b style="color:'+(mid===0?gold:mid===1?'#ff8f79':'#c5c5bb')+(RU?"\">Центр ":"\">Center ")+['+2',(RU?"врага":"enemy"),'+0'][mid]+(RU?"</b> /с":"</b> /s"));
- const recent=g.notes.at(-1);
+ set('income',(RU?"База +8 &nbsp; Харв. +":"Base +8 &nbsp; Harvest +")+p.harvest+' &nbsp; <b style="color:'+(mid===0?gold:mid===1?'#ff8f79':'#c5c5bb')+(RU?"\">Центр ":"\">Center ")+['+'+bonus,(RU?'врага +':'enemy +')+bonus,'+0'][mid]+(RU?"</b> /с":"</b> /s"));
+ const front=frontStatus(g),recent=front?{msg:front}:g.notes.at(-1);
  set('intel',message&&performance.now()<until?message:recent?recent.msg:waiting?(compact.matches&&!$('game').dataset.panel?(RU?"НАЖМИ «ЗАКАЗ» И ВЫБЕРИ ОТРЯД":"TAP ORDER AND SELECT A UNIT"):$('deck').classList.contains('deploy')?(RU?"НАЖМИ + ДЛЯ РАЗМЕЩЕНИЯ":"TAP + TO DEPLOY"):(RU?"ВЫБЕРИ ОТРЯД И НАЖМИ + В СТРОЮ":"SELECT A UNIT AND TAP + IN FORMATION")):g.next-g.t<31?(RU?"До выхода ":"Next wave in ")+sec(g.next-g.t)+(RU?"с":"s"):advice(g,p));
  set('tip','');
  $('army').classList.toggle('sel',!mode);$('port').classList.toggle('sel',mode);
