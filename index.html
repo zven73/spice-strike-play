@@ -5747,10 +5747,10 @@ globalThis.THREE=THREE;
 window.buildErg=async function(T,fail){
  "use strict";
  const canvas=document.createElement('canvas');canvas.id='ergView';
- const gl=canvas.getContext('webgl2',{powerPreference:window.strikeQuality>0?'high-performance':'default',alpha:true,antialias:true,stencil:true,preserveDrawingBuffer:true});
+ const gl=canvas.getContext('webgl2',{powerPreference:window.strikeQuality>0?'high-performance':'default',alpha:true,antialias:!matchMedia('(pointer:coarse)').matches,stencil:true,preserveDrawingBuffer:true});
  if(!gl)throw Error('WebGL2');
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fail()});
- const renderer=new T.WebGLRenderer({canvas,context:gl,antialias:true,stencil:true,preserveDrawingBuffer:true});
+ const renderer=new T.WebGLRenderer({canvas,context:gl,antialias:gl.getContextAttributes().antialias,stencil:true,preserveDrawingBuffer:true});
  let shaderError=false;
  renderer.debug.onShaderError=(gl,p,v,f)=>{shaderError=true;console.error(gl.getShaderInfoLog(v),gl.getShaderInfoLog(f))};
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(40,1,.26,4250);
@@ -6647,7 +6647,18 @@ ${seatPigment}
    for(const name in g.attributes)part.setAttribute(name,g.attributes[name]);
    part.setIndex(new T.BufferAttribute(new Uint32Array(indices),1));
    part.boundingSphere=new T.Box3(v3(xy[i],xy[j],-1),v3(xy[Math.min(i+64,n-1)],xy[Math.min(j+64,n-1)],80)).getBoundingSphere(new T.Sphere());
-   let obj=new T.Mesh(part,bodyMat);obj.layers.enable(1);terrain.add(obj)
+   let obj=new T.Mesh(part,bodyMat);obj.layers.enable(1);terrain.add(obj);
+   if(touch){
+    const coarse=new T.BufferGeometry(),faces2=[],endX=Math.min(i+64,n-1),endY=Math.min(j+64,n-1);
+    for(let y=j;y<endY;y+=2)for(let x=i;x<endX;x+=2){
+     const x1=Math.min(endX,x+2),bottom=Math.min(endY,y+2)*n;
+     faces2.push(y*n+x,y*n+x1,bottom+x1,y*n+x,bottom+x1,bottom+x)
+    }
+    for(const name in part.attributes)coarse.setAttribute(name,part.attributes[name]);
+    coarse.setIndex(new T.BufferAttribute(new Uint32Array(faces2),1));
+    coarse.boundingSphere=part.boundingSphere;
+    obj.detailGeometry=part;obj.mobileGeometry=coarse
+   }
   }
   scene.add(terrain)
  }
@@ -6696,7 +6707,7 @@ ${seatPigment}
     const overhead=name==='top',radius=overhead?span*.84:span;
     // Reuse both targets. The studio thumbnails never resize the battlefield atlases.
     const wanted=film(),sizes=overhead?(budget?[1024,1536,2048,2560]:modest?[2048,2048,2304,2560]:[2048,2560,3072,4096]):(budget?[1536,2048,2560,3072]:modest?[3072,3072,3328,3584]:[3072,3584,4096,5120]);
-    const n=Math.min(maxAtlas,sizes[wanted]);
+    const n=Math.min(maxAtlas,touch&&!wanted?(overhead?704:1024):sizes[wanted]);
     if(n!==target.width)target.setSize(n,n);
     if(!overhead)uniforms.texel.value=1/n;
     c.position.copy(center).addScaledVector(overhead?v3(0,0,1):light,overhead?140:span*1.6);
@@ -6707,6 +6718,7 @@ ${seatPigment}
    }
  }
  const cast=lightPass('sun',atlasSize),over=lightPass('top',budget?1024:2048);
+ let lightCache=null,litGame=null,litTime=0;
  function renderLight(studio){
    uniforms.filmTier.value=studio?0:film();
    if(uniforms.filmTier.value)light.set(.375,.727,.512).normalize();
@@ -6715,7 +6727,23 @@ ${seatPigment}
    uniforms.span.value=span;uniforms.detailUnit.value=studio==="order"?.48:studio?.55:1.;
    const focus=aimPt.clone();
    if(!studio)focus.y+=Math.min(.11*rangeNow,45);
-   scene.overrideMaterial=shade;cast(focus,span);over(focus,span);scene.overrideMaterial=null;
+   scene.overrideMaterial=shade;
+   try{
+    if(studio||!touch||film()||portraitLens){
+     lightCache=null;cast(focus,span);over(focus,span)
+    }else{
+     const c=lightCache;
+     if(!c||litGame!==c.game||litTime<c.last||Math.abs(c.span-span)>span*.12||
+         c.sun.distanceToSquared(focus)>span*span*.018||c.top.distanceToSquared(focus)>span*span*.018){
+      cast(focus,span);over(focus,span);
+      lightCache={game:litGame,last:litTime,span,sun:focus.clone(),top:focus.clone(),nextSun:true}
+     }else if(litTime-c.last>=.24){
+      if(c.nextSun){cast(focus,span);c.sun.copy(focus)}
+      else{over(focus,span);c.top.copy(focus)}
+      c.nextSun=!c.nextSun;c.last=litTime
+     }
+    }
+   }finally{scene.overrideMaterial=null}
    renderer.setRenderTarget(null);
  }
   const target=new T.WebGLRenderTarget(2,2,{samples:0,depthTexture:new T.DepthTexture(2,2,T.UnsignedIntType)});
@@ -8056,7 +8084,10 @@ ${seatPigment}
       for(let name of (sliding[k]?[k,k+'Head',k+'Running',k+'Sprung']: [k,k+'Head']))if(meshes[name])rounded(meshes[name])
    }
   const enhanced=!studio&&film()>0;
-  for(const ground of terrain.children)ground.material=enhanced?sceneryMat:baselineMat;
+  for(const ground of terrain.children){
+   ground.material=enhanced?sceneryMat:baselineMat;
+   if(touch)ground.geometry=enhanced?ground.detailGeometry:ground.mobileGeometry
+  }
   for(const {mesh} of Object.values(pools)){
    mesh.visible=mesh.count>0;
    if(mesh.visible&&(mesh.material===bodyMat||mesh.material===baselineMat||mesh.material===sceneryMat)){
@@ -9508,7 +9539,7 @@ const fallenGfx=(()=>{
  let portraitLens=null;
  function display(g,f,debug=false){
   probe=debug?{miners:[],shots:[],ruins:0,blast:0,vehicles:[]}:null;
-  const t=g.t+f;passage.read(g);
+  const t=g.t+f;litGame=g;litTime=t;passage.read(g);
   syncCraters(g);syncSpice(g);positionCamera(t,g);if(portraitLens)view(...portraitLens);
   const quality=film(),maxSampled=(budget?[1.23,1.66,2.1,2.63]:modest?[2.85,2.95,3.18,3.55]:[2.85,3.98,5.25,7.5])[quality]*1e6;
   const ss=quality?Math.min((modest?[1,1.02,1.08,1.14]:[1,1.16,1.35,1.55])[quality],Math.sqrt(maxSampled/(canvas.width*canvas.height)),maxAtlas/Math.max(canvas.width,canvas.height)):1;
@@ -9607,7 +9638,8 @@ const fallenGfx=(()=>{
     l.y=transit<1?-258*(1-transit):l.y+(ty-l.y)*follow;
     l.x+=(tx-l.x)*follow;l.last=t;
    }
-   const maxPixels=budget?1230000:2850000,scale=Math.min(Math.max(1.55,devicePixelRatio||1),Math.sqrt(maxPixels/(w*h)));
+   const handheld=touch&&!film(),maxPixels=handheld?670000:budget?1230000:2850000;
+   const scale=Math.min(handheld?Math.min(1.45,devicePixelRatio||1):Math.max(1.55,devicePixelRatio||1),Math.sqrt(maxPixels/(w*h)));
    // Same vertical field of view, relative distances and angles at all stops.
    // Narrow screens need a larger world-unit scale to see the outer formation files.
    const frustum=2*Math.tan(l.fov*Math.PI/360);
@@ -12269,7 +12301,7 @@ function drawField(canvas,g,frac){
  if(!useErg){drawDOS(canvas,g,frac);return}
  try{
    if(erg.canvas.parentNode!==$('viewport'))$('viewport').appendChild(erg.canvas);
-   erg.display(g,frac);erg.canvas.isBattleFrame=true;updateAzimuth()
+   viewDirty=false;erg.display(g,frac);erg.canvas.isBattleFrame=true;updateAzimuth()
  }catch(e){console.warn(e.message);recover3D()}
 }
 for(const b of switchers){
@@ -13162,7 +13194,8 @@ const arena=$('arena'),compact=matchMedia('(max-width: 850px), (max-height: 650p
   orbit.firstChild.disabled=target<=-90;orbit.lastChild.disabled=target>=90
  }
  arena.append(tactics,orbit);
- function reframe(){if(useErg&&game&&erg&&!loadingErg)drawField($('map'),game,acc/100)}
+ let viewDirty=false;
+ function reframe(){if(useErg&&game&&erg&&!loadingErg)viewDirty=true}
  function camera(place){
   if(useErg&&erg){erg.focus(place);reframe();return}
   arena.scrollLeft=Math.round((arena.scrollWidth-arena.clientWidth)/2);
@@ -13653,8 +13686,11 @@ function frame(now){
   lastFrame=now;let t=g.t;
   while(acc>=100&&g.done===null){tick(g);passage.read(g);soundDesk.observe(g);if(erg)erg.observe(g);acc-=100}
   if(g.t!==t||now-lastPaint>130){render();lastPaint=now}
-  if(useErg?g.done!==null||(!waiting||erg.lensState.anim||erg.lensState.orbit)&&now-(erg.lastDraw||0)>=15&&(erg.lastDraw=now):g.t!==t||g.fx.length||g.units.length>0||waiting&&now-lastPaint<18)drawField($('map'),g,acc/100);
+  if(useErg?g.done!==null||(viewDirty||!waiting||erg.lensState.anim||erg.lensState.orbit)&&now-(erg.lastDraw||0)>=15&&(erg.lastDraw=now):g.t!==t||g.fx.length||g.units.length>0||waiting&&now-lastPaint<18)drawField($('map'),g,acc/100);
   if(g.done!==null)finish()
+ }else if(g&&viewDirty&&useErg&&erg&&!loadingErg&&!waveJump){
+  // A paused or completed battle can still be resized.
+  drawField($('map'),g,acc/100)
  }
  requestAnimationFrame(frame)
 }
