@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8">
-<meta name="spice-strike-build" content="3eef1ce-mobile-keys">
+<meta name="spice-strike-build" content="3eef1ce-mobile-s7">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a1219"><title>Spice Strike · Front</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{color-scheme:dark;--bg:#0a1219;--panel:#111e27;--line:#2c414b;--cyan:#53efd8;--gold:#ffbf69;--red:#ff7968;--dim:#a1b5b9;--pad:clamp(7px,1vw,16px);font:15px Arial,sans-serif;color:#f9f1e0;font-variant-numeric:tabular-nums}
@@ -1429,8 +1429,8 @@ body:not(.erg) #overlay[data-desk=pause] #dialog{grid-template-rows:auto repeat(
 .ensign{font:900 14px/1 Arial,sans-serif;position:relative;display:inline-grid;place-items:center;isolation:isolate;width:24px;height:24px;color:#18120e;text-shadow:none;flex:none;vertical-align:middle}
 .ensign::before{content:"";position:absolute;inset:2px;z-index:-1;background:var(--dye);border-radius:50%;box-shadow:inset 0 1px 1px #fff8,0 0 0 1px #150f09}
 .ensign.opposing::before{border-radius:2px;inset:3px;transform:rotate(45deg)}
-#flagLayer{display:none}
-body.erg #game #arena #viewport #flagLayer:not([hidden]){display:block;position:absolute;inset:0;width:100%;height:100%;image-rendering:auto;pointer-events:none;z-index:1}
+
+
 #roomDialog select,#roomDialog strong{width:100%;min-width:0;padding:4px 5px;line-height:30px;color:#ffdd91;font:inherit;min-height:42px;background:#1a160f;border:2px inset #856440}
 #roomDialog strong{display:flex;align-items:center;border:none;color:white;background:#32302a}
 #roomDialog .localSeat strong{color:#ffdc81;background:transparent;padding-inline:8px}
@@ -1579,7 +1579,8 @@ button.vision[role=switch]:focus-visible{outline:2px solid white;outline-offset:
 /* Same outer box for both panels, including the two 5-column catalogs.
    Let the formation take the space released by the navigation row. */
 @media(max-width:850px),(max-height:650px){
- body #game:is([data-panel=order],[data-panel=formation]) #deck{
+ body #game:is([data-panel=order],[data-panel=formation]) #deck,
+ body.erg #game:is([data-panel=order],[data-panel=formation]) #deck{
   align-self:center;box-sizing:border-box;height:min(53dvh,calc(50vw + 128px));
   min-height:0;width:100%;min-width:0}
  body #game[data-panel=order] #deck,.erg #game[data-panel=order] #deck{grid-template-rows:23px 49px minmax(0,1fr) 42px}
@@ -1589,9 +1590,21 @@ button.vision[role=switch]:focus-visible{outline:2px solid white;outline-offset:
  body #game #deck #tactical,body #game #deck #grid{min-height:0}
 }
 @media(orientation:landscape) and (max-height:650px),(orientation:landscape) and (max-width:850px){
- body #game:is([data-panel=order],[data-panel=formation]) #deck{
+ body #game:is([data-panel=order],[data-panel=formation]) #deck,
+ body.erg #game:is([data-panel=order],[data-panel=formation]) #deck{
   height:min(100%,calc(clamp(315px,45vw,437px)*.5 + 131px))}
 }
+</style><style>
+/* Same inset/raised controls as the supply selector. Keep names in the queue. */
+#game #left .strip[data-side-paint] b{color:inherit}
+#turnCard #paintSwitch{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin:4px 0}
+#turnCard #paintSwitch button{font:700 14px/1.1 var(--orderFont);min-height:40px;padding:2px;color:#332009;
+ background:linear-gradient(#ffdb74,#e9a72e);border:2px solid;border-color:#ffe8a4 #785015 #785015 #ffe8a4}
+#turnCard #paintSwitch button[aria-pressed=true]{background:#604318;color:#fff4c0;border-color:#140e04 #ae8543 #ae8543 #140e04;box-shadow:inset 0 2px #f4b52d}
+#turnCard #paintSwitch button:focus-visible{outline:2px solid white;outline-offset:-4px}
+#turnCard[data-palette=houses] .turnColumns span{color:#ead9af}
+#game #wave .ensign::before,#turnCard .ensign::before,#roomDialog .ensign::before{
+ border-radius:2px;inset:2px;transform:none;box-shadow:inset 0 1px #fff5}
 </style><style>
 #game #deck nav #tier:before,#game #deck nav #supplyTabs button:is(#army,#port):before{display:none!important}
 #game #deck nav #tier,#game #deck nav #supplyTabs button:is(#army,#port){padding-inline:3px!important;text-align:center!important}
@@ -7733,7 +7746,7 @@ ${seatPigment}
     const person=data[u.id].kind===0;
     m.makeScale(Math.max(.01,u.hp/(u.solo?data[u.id].hp:u.max)),person?19:27,1);const q=passage.sample(u,frac);m.setPosition(W(q.x),V(q.y),person?8:11.5);
     readout.setMatrixAt(readout.count,m);
-    readout.setColorAt(readout.count++,c.set(u.fuse?0xffae3c:u.stun?0xbce856:(hasFlags(g)?(u.s?0xff7149:0x68daff):uiTints[g.sides[u.s].house])).convertLinearToSRGB());
+    readout.setColorAt(readout.count++,c.set(u.fuse?0xffae3c:u.stun?0xbce856:(hasFlags(g)?banners[paintIndex(g,u)].ink:uiTints[g.sides[u.s].house])).convertLinearToSRGB());
     if(life<=RECALL_TICKS){
      m.makeScale(Math.max(.003,life/RECALL_TICKS),person?19:27,2);
      m.setPosition(W(q.x),V(q.y),person?8:11.5);
@@ -9556,16 +9569,10 @@ const fallenGfx=(()=>{
   }
   ribbons(g,t);
   fallenGfx(g,t,quality);
-  const mark=!portraitLens&&canvas.parentNode&&badgePass(g,canvas),footPos=v3(),edgePos=v3();
   for(const u of g.units){
    const q=passage.sample(u,f),x=W(q.x),y=V(q.y),h=paintIndex(g,u);
    const kick=gunStroke(g,u,t);
    vehicle(u.id,x,y,h,q.dir,q.aim,q.walk,kick,q.move,u,f);
-   if(mark){
-    footPos.set(x,y,0).project(camera);
-    edgePos.set(x+Math.cos(l.bearing)*9,y+Math.sin(l.bearing)*9,0).project(camera);
-    mark(u,footPos,Math.abs(footPos.x-edgePos.x)*camera.aspect)
-   }
    if(probe)probe.vehicles.push([unitNames[u.id],q.dir,q.aim,q.walk,x,y,q.move]);
    if(u.hp<u.max*.4&&guns[unitNames[u.id]])for(let i=0;i<4;i++){
     let h=(t*.085+i*.25)%1;puff(x-5*h,y+3*h,8+h*11,3+h*4.5,0x392b27,.53)
@@ -11265,8 +11272,8 @@ function rock(c,x,y,k,r){
  }
  poly(c,'#bd6639',a.map(v=>v*.83));c.restore()
 }
-function chassis(c,id,s,x,y,k=1){
- const a=colors[s],b=darks[s],metal='#586067',lit='#c5b794';
+function chassis(c,id,s,x,y,k=1,coat=null){
+ const a=coat==null?colors[s]:houseColor[coat],b=coat==null?darks[s]:houseDark[coat],metal='#586067',lit='#c5b794';
  c.save();c.translate(x,y);c.scale(s?-k:k,k);
  const box=(...args)=>rect(c,...args);
  if(id<2||id===11){
@@ -11380,6 +11387,13 @@ function base(c,f){
 
 
 const houseColor=['#59aaff','#ff5237','#70d440'],houseDark=['#17359a','#a31418','#1f7617'];
+function extendPaints(){
+ for(let k=4;k<banners.length;k++){
+  const f=banners[k];
+  houseColor[k]=f.ink;
+  houseDark[k]='#'+[16,8,0].map(shift=>Math.round(((f.paint>>shift)&255)*.54).toString(16).padStart(2,'0')).join('')
+ }
+}
 let ground,portraits=[],icons=[];
 // Shape numbering and rotations from OpenDUNE and Dune Dynasty, src/newui/viewport.c.
 const frame8=[0,1,2,3,4,3,2,1];
@@ -11407,7 +11421,7 @@ function troop(c,id,s,x,y,z=1,u=null){
   }
   if(u&&gun&&u.hp/u.max<.4)stamp(c,180+[0,1,2,1][(Math.floor(game.t/2)+u.uid)%4],1,0,-12)
  }else{
-  c.rotate(dir*Math.PI/4-Math.PI/2-s*Math.PI);chassis(c,id,s,0,0,id===6?.59:id===10?.53:.47)
+  c.rotate(dir*Math.PI/4-Math.PI/2-s*Math.PI);chassis(c,id,s,0,0,id===6?.59:id===10?.53:.47,matchFlags(game)[u?.controller??s])
 
  }
  c.restore()
@@ -11491,7 +11505,7 @@ function terrain(){
 
 
  for(let s=0;s<2;s++){
-  const h=game.sides[s].house,y=s?16:432;
+  const h=matchFlags(game)[s],y=s?16:432;
   for(let i=0;i<18;i++)for(let j=0;j<3;j++){
    let x=i*16,Y=s?j*16:432+j*16;
    if(dosArt)compose(c,8,h,x,Y,1);
@@ -11515,8 +11529,8 @@ function prepareArt(){
  if(useErg)orderArt[12]=erg.thumbnail(12,matchFlags(game)[0]);
  $('deck').classList.toggle('mentat',mentat);
  for(const [key,id] of [['army',13],['port',14]])$(key).style.setProperty('--badge','url('+commandPortrait(id)+')');
- const h=game.sides[0].house;
- game.sides.forEach((p,i)=>{const code=matchFlags(game)[i];colors[i]=code>=4?banners[code].ink:houseColor[p.house];darks[i]=houseDark[p.house]});
+ const h=matchFlags(game)[0];
+ game.sides.forEach((p,i)=>{const code=matchFlags(game)[i];colors[i]=code>=4?banners[code].ink:houseColor[p.house];darks[i]=houseDark[code]});
  if(useErg){
   portraits=data.map(u=>'<img draggable="false" alt="" src="'+erg.thumbnail(u.id,h)+'">');
   icons=data.map(u=>'<img draggable="false" alt="" src="'+formationIcon(u.id,0)+'">');return
@@ -11883,14 +11897,13 @@ function drawDOS(canvas,g,frac){
       c.save();c.translate(xx,yy);c.rotate(-body.yaw);
       const left=step===1?1:step===2?-1:0;
       rect(c,ink,left-2,-2,3,2);rect(c,ink,-left-2,1,3,2);
-      rect(c,colors[u.s],-2,-1,4,3);
+      rect(c,houseColor[paintIndex(g,u)],-2,-1,4,3);
       rect(c,'#f1cb92',0,-1,2,2);
       rect(c,ink,1,1,u.id?4:3,1);c.restore()
      }
      if(body.order?.small&&body.age>=0&&body.age<3.6)dosTube(body,c);
     }
    }else troop(c,u.id,u.s,x,y,1,{...u,walk:q.walk,step:q.move>.14,dir:dosArt?(Math.round(q.dir)%8+8)%8:q.dir,aim:(Math.round(q.aim)%8+8)%8});
-  if(hasFlags(g))badgeDOS(c,g,u,x,y);
   if(u.fuse&&Math.floor(g.t/2)%2)rect(c,"#ffcc46",x-6,y-11,12,2);
   if(u.deviation){
    rect(c,'#ccff55',x-8,y+7,17,1);rect(c,'#ccff55',x-8,y+4,1,3);rect(c,'#ccff55',x+8,y+4,1,3)
@@ -11900,7 +11913,7 @@ function drawDOS(canvas,g,frac){
    rect(c,ink,x-7,y-14,15,3);rect(c,'#ffb330',x-6,y-13,Math.ceil(13*life/RECALL_TICKS),1)
   }
   if(life<=RECALL_TICKS||u.solo||u.hp<u.max||u.stun||u.deviation){
-   rect(c,ink,x-7,y-10,15,2);rect(c,u.stun?'#b8e048':colors[u.s],x-6,y-10,Math.ceil(13*u.hp/(u.solo?data[u.id].hp:u.max)),1)
+   rect(c,ink,x-7,y-10,15,2);rect(c,u.stun?'#b8e048':houseColor[paintIndex(g,u)],x-6,y-10,Math.ceil(13*u.hp/(u.solo?data[u.id].hp:u.max)),1)
   }
  }
  if(g.withdrawals)for(const e of g.withdrawals){
@@ -12458,15 +12471,20 @@ function updateRivals(i){
  // Explicit selections may mirror your house. Random in solo retains the other two houses.
 }
 $('play').before(frontLine);
-// MULTI-COLORS. House selects the roster, owner selects the paint, side selects the shape.
+// MULTI-COLORS. House selects the roster, claimed house paints remain available in the wave panel.
 // Slot 3 in the mesh palette is neutral. Reserve all three heritage paints for their houses.
 const banners=[
  ['#72b4ff',0x3865d5,'синий','blue'],['#ff7562',0xce0c11,'красный','red'],['#6ee68c',0x37a64a,'зелёный','green'],
  ['#d7c493',0xffda96,'случайный','random'],
  ['#ffd34d',0xf3ad06,'золотой','gold'],['#b69aff',0x864be1,'фиолетовый','violet'],
  ['#49eee3',0x09c8c0,'бирюзовый','turquoise'],['#ff86d3',0xf043a0,'розовый','pink'],
- ['#f5f2d9',0xece6d2,'слоновая кость','ivory']
+ ['#f5f2d9',0xece6d2,'слоновая кость','ivory'],
+ // Interleaved team seats. Light blue, turquoise and periwinkle vs. warm reds.
+ ['#64c8ff',0x2698ea,'лазурный','azure'],['#ff7651',0xe33c1c,'алый','scarlet'],
+ ['#58f1d7',0x17cbb2,'аквамарин','aqua'],['#ffc14b',0xff920c,'янтарный','amber'],
+ ['#a49aff',0x7466ea,'барвинковый','periwinkle'],['#ff80a3',0xd62660,'малиновый','raspberry']
 ].map(([ink,paint,ru,en])=>({ink,paint,name:RU?ru:en}));
+extendPaints();
 const flagsByMatch=new WeakMap();
 function assignFlags(rows,chosen=rows){
  const used=new Set(),out=Array(rows.length).fill(3);
@@ -12482,7 +12500,14 @@ function assignFlags(rows,chosen=rows){
  }
  return out
 }
+const teamColorsKey='spice.front.side-colors.v1';
+let teamColors=true;
+try{teamColors=localStorage.getItem(teamColorsKey)!=='houses'}catch{}
+const pairedPaint=[[],[],[9,10,11,12],[9,10,11,12,13,14]];
 function matchFlags(g){
+ return teamColors&&g.players?pairedPaint[g.seats]:claimedPaint(g)
+}
+function claimedPaint(g){
  let a=flagsByMatch.get(g);
  if(!a){a=assignFlags(g.players||g.sides);flagsByMatch.set(g,a)}
  return a
@@ -12494,7 +12519,7 @@ function commanderTag(id,code){
  return '<span class="ensign '+(id%2?'opposing':'home')+'" style="--dye:'+f.ink+'" title="'+f.name+'">'+n+'</span>'
 }
 function showDraft(draft,n){
- const a=assignFlags(draft.slice(0,n*2));
+ const a=teamColors&&n>1?pairedPaint[n]:assignFlags(draft.slice(0,n*2));
  a.forEach((code,id)=>{
   const cell=$('colour-'+id),name=banners[code].name;
   cell.innerHTML=commanderTag(id,code);
@@ -12510,59 +12535,6 @@ function tintRamp(image,k,shade,code){
  }
  image.data[k*4+3]=255
 }
-const badgeCache=new Map();
-function badgeFor(id,code,hd){
- const key=id*32+code*2+Number(hd);
- if(badgeCache.has(key))return badgeCache.get(key);
- const n=hd?36:9,canvas=tile(n,n),ctx=canvas.getContext('2d'),fg=banners[code].ink,bg='#18120e';
- if(hd){
-  ctx.translate(n/2,n/2);ctx.beginPath();
-  if(id%2){ctx.moveTo(0,-17);ctx.lineTo(17,0);ctx.lineTo(0,17);ctx.lineTo(-17,0);ctx.closePath()}
-  else ctx.arc(0,0,14.2,0,Math.PI*2);
-  ctx.strokeStyle=bg;ctx.lineWidth=3.5;ctx.lineJoin='round';ctx.stroke();ctx.fillStyle=fg;ctx.fill();
-  ctx.fillStyle=bg;ctx.font='900 22px Arial, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
-  ctx.fillText(String((id>>1)+1),0,1)
- }else{
-  const outline=id%2?[1,3,5,7,9,7,5,3,1]:[0,5,7,7,7,7,7,5,0];
-  const glyph=[[2,6,2,2,7],[7,1,7,4,7],[7,1,7,1,7]][id>>1];
-  for(let y=0;y<9;y++){
-   const w=outline[y];if(!w)continue;
-   ctx.fillStyle=bg;ctx.fillRect((9-w)/2,y,w,1);
-   if(w>2){ctx.fillStyle=fg;ctx.fillRect((11-w)/2,y,w-2,1)}
-  }
-  ctx.fillStyle=fg;ctx.fillRect(3,2,3,5);ctx.fillStyle=bg;
-  for(let y=0;y<5;y++)for(let x=0;x<3;x++)if(glyph[y]&(4>>x))ctx.fillRect(3+x,2+y,1,1)
- }
- badgeCache.set(key,canvas);return canvas
-}
-function badgeDOS(c,g,u,x,y){
- const id=u.controller??u.s;
- c.drawImage(badgeFor(id,paintIndex(g,u),false),Math.round(x)-4,Math.round(y)+3)
-}
-// Reuse a single transparent overlay. The marker stays upright during orbit, zoom and pan.
-let flagLayer,flagCtx;
-function badgePass(g,view){
- if(!hasFlags(g)){
-  if(flagLayer)flagLayer.hidden=true;
-  return null
- }
- if(!flagLayer){
-  flagLayer=document.createElement('canvas');flagLayer.id='flagLayer';flagLayer.setAttribute('aria-hidden','true');
-  flagCtx=flagLayer.getContext('2d');view.parentNode.append(flagLayer)
- }
- flagLayer.hidden=false;
- const w=view.clientWidth,h=view.clientHeight,d=Math.min(2,window.devicePixelRatio||1);
- const W=Math.round(w*d),H=Math.round(h*d);
- if(flagLayer.width!==W||flagLayer.height!==H){flagLayer.width=W;flagLayer.height=H}
- const c=flagCtx;c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);
- return (u,q,delta)=>{
-  if(Math.abs(q.z)>1||Math.abs(q.x)>1.1||Math.abs(q.y)>1.1)return;
-  const x=w*(q.x+1)*.5,y=h*(1-q.y)*.5+Math.min(33,Math.max(7,delta*h*.5));
-  const size=Math.max(13,Math.min(18,Math.round(delta*h*.56+6)));
-  c.drawImage(badgeFor(u.controller??u.s,paintIndex(g,u),true),Math.round(x-size*.5),Math.round(y-size*.5),size,size)
- }
-}
-
 // Local roster editor. A network lobby must authenticate a seat before accepting orders.
 const roomSize=document.createElement('select'),lineup=document.createElement('button');
 roomSize.id='roomSize';roomSize.setAttribute('aria-label',RU?'Размер команд':'Team size');
@@ -12671,8 +12643,32 @@ const waveKey=$('wave'),turnCard=document.createElement('section');
 turnCard.id='turnCard';turnCard.hidden=true;
 turnCard.setAttribute('aria-label',RU?'Очередь выходов':'Deployment order');
 turnCard.innerHTML='<div class="turnTitle"><b>'+(RU?'Очередь выходов':'Deployment order')+'</b><button type="button" aria-label="'+
- (RU?'Закрыть':'Close')+'">×</button></div><div class="turnColumns"><span>'+(RU?'●  Юг':'●  South')+'</span><span>'+(RU?'Через':'In')+'</span><span>'+(RU?'◆  Север':'◆  North')+'</span></div><div id="turnRows"></div>';
+ (RU?'Закрыть':'Close')+'">×</button></div><div class="turnColumns"><span>'+(RU?'Юг':'South')+'</span><span>'+(RU?'Через':'In')+'</span><span>'+(RU?'Север':'North')+'</span></div><div id="turnRows"></div>';
 $('game').append(turnCard);
+const paintSwitch=document.createElement('div');
+paintSwitch.id='paintSwitch';
+paintSwitch.setAttribute('role','group');
+paintSwitch.setAttribute('aria-label',RU?'Окраска войск':'Unit colors');
+function syncPaintSwitch(){
+ for(const [i,b] of [...paintSwitch.children].entries())b.setAttribute('aria-pressed',String(teamColors===(i===0)));
+ turnCard.dataset.palette=teamColors?'teams':'houses'
+}
+function selectPaint(useTeams){
+ if(!game?.players||useTeams===teamColors||game.paused||waveJump||loadingErg||game.done!==null)return;
+ teamColors=useTeams;
+ try{localStorage.setItem(teamColorsKey,useTeams?'teams':'houses')}catch{}
+ syncPaintSwitch();turnAt=-1;
+ prepareArt();catalog();
+ for(const slot of $('grid').children)delete slot.dataset.key;
+ render();drawField($('map'),game,acc/100);
+ if(!turnCard.hidden)placeTurns()
+}
+for(const [i,title] of (RU?['По командам','По домам']:['Team colors','House colors']).entries()){
+ const b=document.createElement('button');b.type='button';b.textContent=title;
+ b.title=title+' · B';b.setAttribute('aria-keyshortcuts','B');
+ b.onclick=()=>selectPaint(i===0);paintSwitch.append(b)
+}
+turnCard.querySelector('.turnTitle').after(paintSwitch);syncPaintSwitch();
 function placeTurns(){
  if(turnCard.hidden)return;
  const r=waveKey.getBoundingClientRect();
@@ -12775,7 +12771,7 @@ function commandTrim(source) {
 function panelArt(id,img){return '<div class="tileArt piece-'+id+'">'+img+'</div>'}
 function commandMiner(){
  $('cards').classList.toggle('original',!useErg&&!!dosArt);
- const b=$('mine'),h=game.sides[0].house;
+ const b=$('mine'),h=matchFlags(game)[0];
  let pic=useErg||mentatOrders?commandPortrait(12):dosArt?commandTrim(dosArt.sprite(100,h)).toDataURL():null;
  if(!pic){
   let a=tile(36,20),c=a.getContext('2d');
@@ -12902,7 +12898,7 @@ const commandRefresh=(()=>{
  const updateRadar=g=>{
   if(compact.matches&&$('game').dataset.panel!=='formation')return;
   const lens=useErg&&erg?.lensState;
-  const view=lens?[lens.x,lens.y,lens.distance,lens.bearing,erg.canvas.width,erg.canvas.height].join('/'):[arena.scrollLeft,arena.scrollTop,arena.clientWidth,arena.clientHeight].join('/');
+  const view=String(teamColors)+(lens?[lens.x,lens.y,lens.distance,lens.bearing,erg.canvas.width,erg.canvas.height].join('/'):[arena.scrollLeft,arena.scrollTop,arena.clientWidth,arena.clientHeight].join('/'));
   if(g===previous&&g.t===refreshAt&&view===lastView)return;
   lastView=view;
   previous=g;refreshAt=g.t;ct.drawImage(base,0,0);
@@ -12990,7 +12986,7 @@ const commandRefresh=(()=>{
   const div=$('game');div.style.setProperty('--affinity',houseColor[p.house]);
   $('wave').style.setProperty('--countdown',Math.max(0,Math.min(100,100*(g.next-g.t)/(g.interval||FIRST_WAVE)))+'%');
   for(let a of g.sides){
-   const b=$(a.s?'foe':'friend');b.dataset.h=a.house;
+   const b=$(a.s?'foe':'friend');b.dataset.h=a.house;b.toggleAttribute('data-side-paint',hasFlags(g));
    for(let i=0;i<2;i++){
     let f=a.forts[1-i],cell=b.children[i+1];
     cell.style.setProperty('--hp',100*f.hp/f.max+'%');cell.classList.toggle('critical',f.hp<f.max*.32)
@@ -13291,7 +13287,7 @@ function restartLocal(){
  if(!previous||previous.done!==null||!previous.paused||previous.sides[0].auto||loadingErg)return;
  const rows=(previous.players||previous.sides).map(({house,mood,auto})=>({house,mood,auto}));
  const fresh=startRoom(previous.seed,rows);
- flagsByMatch.set(fresh,matchFlags(previous).slice());
+ flagsByMatch.set(fresh,claimedPaint(previous).slice());
  soundDesk.gesture();mountLocal(fresh);
  $('pause').focus({preventScroll:true})
 }
@@ -13533,7 +13529,7 @@ function render(){
  $('focusMid').style.color=colors[mid]||'#ffebaf';
  ledger(g,p,mid,bonus);waveReadout(g);set('clock',time(g.t));set('speed',speed+'×');displayRates();
  for(let a of g.sides){
-  let id=a.s?'foe':'friend';$(id).style.color=g.players?(a.s?'#ff9572':'#88d8ff'):colors[a.s];
+  let id=a.s?'foe':'friend';$(id).style.color=hasFlags(g)?banners[matchFlags(g)[a.s]].ink:colors[a.s];
   const ai=g.players?'':a.auto?stylesAI[a.mood]:'';
   const display=g.players?teamName(g,a):houses[a.house]+' T'+a.tier;
   const desc=g.players?display+' · '+g.players.filter(x=>x.s===a.s).map(x=>houses[x.house]).join(' / '):display+(ai?' · '+ai:'');
@@ -13634,7 +13630,11 @@ document.addEventListener('keydown',e=>{
    !e.target?.closest?.('input,textarea,select,[contenteditable=true]')){
    e.preventDefault();if(!e.repeat)requestWave();return
   }
- if(key===' '&&e.target===followKey)return;
+ if(key===' '&&(e.target===followKey||turnCard.contains(e.target)))return;
+ if(e.code==='KeyB'&&game.players&&!game.paused&&!e.defaultPrevented&&!e.isComposing&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!e.shiftKey&&
+    !e.target?.closest?.('input,textarea,select,[contenteditable=true],[role=textbox]')){
+  e.preventDefault();if(!e.repeat)selectPaint(!teamColors);return
+ }
  if(key==='escape'||key===' '){e.preventDefault();if(!e.repeat)game.paused?resume():pause();return}
  if(game.paused||orderKeys.keydown(e))return;
  if(useErg&&erg&&!loadingErg&&!e.ctrlKey&&!e.altKey&&!e.metaKey){
@@ -14864,7 +14864,7 @@ const timeFold=(()=>{
     if(sw<1||sh<1)throw Error('empty field');
     ink.drawImage(source,(x-r.left)*source.width/r.width,(y-r.top)*source.height/r.height,
       sw*source.width/r.width,sh*source.height/r.height,(x-left)*W/w,(y-top)*H/h,sw*W/w,sh*H/h);
-    if(useErg&&typeof flagLayer!=='undefined'&&flagLayer&&!flagLayer.hidden)ink.drawImage(flagLayer,0,0,W,H)
+
    }
    copy();
    const start=performance.now(),from=g.t,span=end-from;
