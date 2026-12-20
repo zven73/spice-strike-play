@@ -1,5 +1,7 @@
 Spice Strike | Unofficial fan game | GPL-2.0
 The game logic and renderer run directly as JavaScript in index.html.
+Mobile Front edition 3eef1ce. Single player, local bots, procedural 2D and optional 3D.
+Exo 2 by The Exo 2 Project Authors (SIL OFL 1.1, see index.html).
 Front edition, based on Sietch. Changes include reserve waves, siege damage,
 center income, unit tuning and randomized bot tactics.
 The Starport price calculation uses
