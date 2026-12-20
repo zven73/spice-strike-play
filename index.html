@@ -1576,6 +1576,23 @@ button.vision[role=switch]:focus-visible{outline:2px solid white;outline-offset:
  #game #deck #grid .slot .orderGhost .tileArt{opacity:.68;position:relative;z-index:-1}
 }
 </style><style>
+/* Same outer box for both panels, including the two 5-column catalogs.
+   Let the formation take the space released by the navigation row. */
+@media(max-width:850px),(max-height:650px){
+ body #game:is([data-panel=order],[data-panel=formation]) #deck{
+  align-self:center;box-sizing:border-box;height:min(53dvh,calc(50vw + 128px));
+  min-height:0;width:100%;min-width:0}
+ body #game[data-panel=order] #deck,.erg #game[data-panel=order] #deck{grid-template-rows:23px 49px minmax(0,1fr) 42px}
+ body #game[data-panel=formation] #deck,.erg #game[data-panel=formation] #deck{grid-template-rows:23px 42px 21px minmax(0,1fr)}
+ body #game #deck #cards,body #game #deck #cards.extended{
+  align-self:stretch;height:100%;min-height:0;aspect-ratio:auto}
+ body #game #deck #tactical,body #game #deck #grid{min-height:0}
+}
+@media(orientation:landscape) and (max-height:650px),(orientation:landscape) and (max-width:850px){
+ body #game:is([data-panel=order],[data-panel=formation]) #deck{
+  height:min(100%,calc(clamp(315px,45vw,437px)*.5 + 131px))}
+}
+</style><style>
 #game #deck nav #tier:before,#game #deck nav #supplyTabs button:is(#army,#port):before{display:none!important}
 #game #deck nav #tier,#game #deck nav #supplyTabs button:is(#army,#port){padding-inline:3px!important;text-align:center!important}
 #overlay .brief aside:empty{display:none!important}
