@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8">
-<meta name="spice-strike-build" content="3eef1ce-mobile">
+<meta name="spice-strike-build" content="3eef1ce-mobile-keys">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a1219"><title>Spice Strike · Front</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{color-scheme:dark;--bg:#0a1219;--panel:#111e27;--line:#2c414b;--cyan:#53efd8;--gold:#ffbf69;--red:#ff7968;--dim:#a1b5b9;--pad:clamp(7px,1vw,16px);font:15px Arial,sans-serif;color:#f9f1e0;font-variant-numeric:tabular-nums}
@@ -1558,6 +1558,23 @@ button.vision[role=switch]:focus-visible{outline:2px solid white;outline-offset:
 #game #detailRack #jobBar #cancel-tier{width:clamp(78px,8vw,119px)}
 #game #detailRack #jobBar button.jobCancel small{display:block;color:#ffdd86;font-size:inherit;line-height:inherit;text-transform:none}
 #game #detailRack #jobBar button.jobCancel:active{border-color:#492605 #eeb751 #ffd576 #482604;box-shadow:inset 0 2px 4px #2b1003}
+</style><style>/* ORDER-KEYS. Keep the top right of each portrait free for tier locks. */
+#game #deck #cards .card .cardKey,#game #deck #grid .orderGhost{display:none;pointer-events:none}
+@media (hover:hover) and (pointer:fine){
+ #game #deck #cards .card .cardKey{
+  display:grid;place-items:center;position:absolute;inset:1px auto auto 1px;z-index:3;
+  box-sizing:border-box;min-width:16px;height:16px;padding:0 2px;
+  font:700 11px/1 Arial,sans-serif;letter-spacing:0;text-shadow:none;
+  color:#ffdf8a;background:#261b0ff2;border:1px solid;border-color:#ad873e #4b3617 #4b3617 #ad873e;
+  box-shadow:1px 1px 0 #120d0b
+ }
+ #game #deck #cards .card.sel .cardKey{background:#ffdf78;color:#351600;border-color:#fff8bc #9f6b19 #9f6b19 #fff8bc}
+ #game #deck #grid .slot:not(.has):hover .orderGhost{
+  display:block;position:absolute;inset:0;background:#574421;
+  outline:2px solid #fff37b;outline-offset:-2px;isolation:isolate
+ }
+ #game #deck #grid .slot .orderGhost .tileArt{opacity:.68;position:relative;z-index:-1}
+}
 </style><style>
 #game #deck nav #tier:before,#game #deck nav #supplyTabs button:is(#army,#port):before{display:none!important}
 #game #deck nav #tier,#game #deck nav #supplyTabs button:is(#army,#port){padding-inline:3px!important;text-align:center!important}
@@ -12334,7 +12351,7 @@ const ledger=(()=>{
    'Cross the center to earn +1/s until the enemy retakes it. Keep a unit beyond the line to raise the bonus to +2/s.';
   const sum=(RU?'База +8, харвестеры +':'Base +8, harvesters +')+p.harvest+(RU?', центр +':', center +')+n+' = '+per+(RU?'/с. ':'/s. ');
   rate.textContent='+'+per+(RU?'/с':'/s');rate.dataset.gain=String(n);
-  flag.textContent=label;flag.title=reason;flag.setAttribute('aria-label',label+'. '+reason);
+  flag.textContent=label;flag.title=reason+' · Shift+C';flag.setAttribute('aria-label',label+'. '+flag.title);flag.setAttribute('aria-keyshortcuts','Shift+C');
   for(const el of [rate,panel,node.parentNode])el.title=sum+reason;
   rate.setAttribute('aria-label',sum);
   const own=mid===1?(RU?'Враг +':'Enemy +')+bonus:label;
@@ -13057,6 +13074,7 @@ function deskKey(e){
 }
 
 function modal(text,buttons){
+ orderKeys.leave();
  deskReset();
  $('dialog').classList.remove('briefing'); $('overlay').hidden=false;$('dialog').innerHTML=text;
  for(const [name,fn,cl] of buttons){let b=document.createElement('button');b.textContent=name;b.className=cl||'wide';b.onclick=fn;$('dialog').append(b)}
@@ -13073,7 +13091,7 @@ function openMenu(){
 }
 const arena=$('arena'),compact=matchMedia('(max-width: 850px), (max-height: 650px)');
  const tactics=document.createElement('div');tactics.id='optics';
- const optics=[['+','Zoom in · PgDn','Приблизить · PgDn'],['−','Zoom out · PgUp','Отдалить · PgUp'],[RU?'Авто':'Auto','Follow the battle · F','Следить за боем · F']];
+ const optics=[['+','Zoom in · PgDn','Приблизить · PgDn'],['−','Zoom out · PgUp','Отдалить · PgUp'],[RU?'Авто':'Auto','Follow the battle · Shift+F','Следить за боем · Shift+F']];
  for(let i=0;i<3;i++){
   const b=document.createElement('button');b.textContent=optics[i][0];b.type='button';
   b.title=optics[i][RU?2:1];b.setAttribute('aria-label',b.title);b.addEventListener('click',e=>{
@@ -13082,7 +13100,7 @@ const arena=$('arena'),compact=matchMedia('(max-width: 850px), (max-height: 650p
   });tactics.appendChild(b)
  }
  const followKey=tactics.lastElementChild;
- followKey.id='followKey';followKey.setAttribute('aria-keyshortcuts','F');
+ followKey.id='followKey';followKey.setAttribute('aria-keyshortcuts','Shift+F');
  function toggleTracking(on){
   if(!game||!useErg||!erg||loadingErg||game.paused)return;
   const l=erg.lensState;
@@ -13095,7 +13113,7 @@ const arena=$('arena'),compact=matchMedia('(max-width: 850px), (max-height: 650p
   if(followKey.getAttribute('aria-pressed')===String(on))return;
   followKey.setAttribute('aria-pressed',String(on));
   followKey.title=(on?(RU?'Слежение включено. Нажми для фиксации камеры':'Following. Press to hold this view'):
-    (RU?'Вернуть слежение за боем':'Resume following the battle'))+' · F'
+    (RU?'Вернуть слежение за боем':'Resume following the battle'))+' · Shift+F'
  }
  const orbit=document.createElement('div');orbit.id='orbit';
  orbit.setAttribute('role','group');orbit.setAttribute('aria-label',RU?'Поворот камеры':'Camera rotation');
@@ -13332,11 +13350,101 @@ function tech(){
  render()
 }
 bindWork($('tier'),'tier',tech);
+// ORDER-KEYS. Resolve positions in the visible catalog, never in the unit table.
+const orderKeys=(()=>{
+ const grid=$('grid'),cards=$('cards');
+ // Keep Z under A even when the roster has only four columns.
+ const keys=()=>cards.classList.contains('extended')?'ASDFGZXCV':'ASDFZXCV';
+ const mouse=matchMedia('(hover: hover) and (pointer: fine)');
+ const unlocked=()=>game&&!game.sides[0].auto&&game.done===null&&!game.paused&&
+  !loadingErg&&!waveJump&&$('overlay').hidden&&!$('game').inert&&!$('game').hidden;
+ function keydown(e){
+  const pos=/^Key[A-Z]$/.test(e.code)?keys().indexOf(e.code.slice(3)):-1;
+  if(pos<0)return false;
+  if(e.defaultPrevented||e.isComposing||e.ctrlKey||e.altKey||e.metaKey||
+    !e.target?.closest||e.target.closest('input,textarea,select,[role="textbox"],[contenteditable]:not([contenteditable=false]),dialog')||
+    !game||game.paused||game.done!==null||!$('overlay').hidden||$('game').inert||waveJump)return true;
+  if(e.shiftKey){
+   if(!['KeyF','KeyX','KeyC'].includes(e.code))return true;
+   e.preventDefault();if(e.repeat)return true;
+   if(e.code==='KeyX')$('speed').click();
+   else if(e.code==='KeyC')camera(.5);
+   else if(useErg&&erg&&!loadingErg)toggleTracking(true);
+   return true
+  }
+  if(!unlocked())return true;
+  const card=cards.querySelectorAll('.card[data-id]')[pos];
+  if(!card||card.disabled||card.getAttribute('aria-disabled')==='true')return true;
+  e.preventDefault();
+  // Share the click handler including tier explanations. Only cell() places an order.
+  if(!e.repeat)card.click();
+  return true
+ }
+ function label(b,digit,base){
+  const hot=keys()[digit-1],on=!!hot&&!game.sides[0].auto;
+  let tag=b.querySelector('.cardKey');
+  if(on){
+   if(!tag){tag=document.createElement('kbd');tag.className='cardKey';tag.setAttribute('aria-hidden','true');b.append(tag)}
+   if(tag.textContent!==hot)tag.textContent=hot;
+   b.setAttribute('aria-keyshortcuts',hot+' Shift+'+digit);
+   b.title=base+' · '+hot+' / Shift+'+digit
+  }else{
+   if(tag)tag.remove();
+   b.removeAttribute('aria-keyshortcuts');b.title=base
+  }
+ }
+ // Reuse the same formation sprite and orientation as the eventual purchase.
+ // Never put this preview in the formation data or change focus during a refresh.
+ let hover=null,art=null;
+ const ghost=document.createElement('div');
+ ghost.className='orderGhost';ghost.setAttribute('aria-hidden','true');
+ function clear(){
+  if(ghost.parentNode)ghost.remove()
+ }
+ function leave(){hover=null;clear()}
+ function refresh(){
+  if(!hover||!hover.isConnected||!mouse.matches||!unlocked()){leave();return}
+  const p=game.sides[0],slot=+hover.dataset.slot;
+  if(p.grid[slot]){clear();return}
+  let id;
+  if(from>=0)id=p.grid[from]?.id;
+  else{
+   if(!$('deck').classList.contains('deploy')){clear();return}
+   const d=data[pick],cost=mode?game.prices[pick]:d?.cost;
+   if(!d||p.tier<d.tier||!cost||p.cash<cost||mode&&!p.stock[pick]){clear();return}
+   id=pick
+  }
+  if(!icons[id]){clear();return}
+  if(art!==icons[id]){
+   ghost.innerHTML=panelArt(id,icons[id]);art=icons[id];ghost.dataset.id=String(id)
+  }
+  if(ghost.parentNode!==hover)hover.append(ghost)
+ }
+ function enter(e){
+  if(e.pointerType!=='mouse'||!mouse.matches){leave();return}
+  const slot=e.target.closest('button.slot');
+  if(slot===hover)return;
+  hover=slot;refresh()
+ }
+ grid.addEventListener('pointerover',enter);
+ grid.addEventListener('pointermove',enter);
+ grid.addEventListener('pointerout',e=>{if(hover&&!hover.contains(e.relatedTarget))leave()});
+ grid.addEventListener('pointerleave',leave);
+ grid.addEventListener('pointercancel',leave);
+ window.addEventListener('blur',leave);
+ mouse.addEventListener('change',leave);
+ return {keydown,label,refresh,leave,unlocked}
+})();
+
 function choose(id){
+ if(!orderKeys.unlocked())return;
  from=-1;pick=id;message='';
  if(data[id].tier>game.sides[0].tier){
   banner((RU?'Нужен T':'Requires T')+data[id].tier+' · '+gate(data[id],game.sides[0],game));deploy(false);render();return
  }
+ if(mode&&!game.sides[0].stock[id]){
+   banner(RU?'Этой позиции нет в наличии':'Out of stock');deploy(false);render();return
+  }
  if(!game.sides[0].auto&&data[id].tier<=game.sides[0].tier){deploy(true);if(compact.matches)panel('formation')}render()
 }
 $('cards').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.id)choose(+b.dataset.id)};
@@ -13412,8 +13520,7 @@ function render(){
   b.dataset.tier='T'+u.tier;
   const why=locked?(RU?'Нужен T':'Requires T')+u.tier+' · '+gate(u,p,g):'';
   const digit=1+(mode?market:roster(house)).indexOf(id);
-  b.title=u.name+' · '+(why||u.info+' · '+paceText(u.speed))+(digit?' · Shift+'+digit:'');
-  if(digit)b.setAttribute('aria-keyshortcuts','Shift+'+digit);else b.removeAttribute('aria-keyshortcuts');
+  orderKeys.label(b,digit,u.name+' · '+(why||u.info+' · '+paceText(u.speed)));
   b.setAttribute('aria-label',u.name+' · '+tag.textContent+' · '+paceText(u.speed)+(why?' · '+why:''));
   tag.className=mode&&g.prices[id]<u.cost&&p.stock[id]?'good':'';
  }
@@ -13459,7 +13566,7 @@ function render(){
   }
   b.className='slot'+(v?' has':'')+(i===from?' active':'')
  }
- commandRefresh(g,p);dispatchUI(g,p);
+ commandRefresh(g,p);dispatchUI(g,p);orderKeys.refresh();
 }
 document.addEventListener('keydown',e=>{
  if(waveJump){
@@ -13479,11 +13586,8 @@ document.addEventListener('keydown',e=>{
   }
  if(key===' '&&e.target===followKey)return;
  if(key==='escape'||key===' '){e.preventDefault();if(!e.repeat)game.paused?resume():pause();return}
- if(game.paused)return;
+ if(game.paused||orderKeys.keydown(e))return;
  if(useErg&&erg&&!loadingErg&&!e.ctrlKey&&!e.altKey&&!e.metaKey){
-  if(e.code==='KeyF'&&!e.shiftKey){
-   e.preventDefault();if(!e.repeat)toggleTracking(true);return
-  }
   if(['BracketLeft','BracketRight','Backslash'].includes(e.code)){
    e.preventDefault();if(!e.repeat)yawKey(e.code==='Backslash'?0:e.code==='BracketLeft'?-15:15);return
   }
@@ -13508,8 +13612,8 @@ document.addEventListener('keydown',e=>{
    return
   }
  }
- if(e.code==='KeyQ')tab(!mode);if(e.code==='KeyT'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey)tech();if(e.code==='KeyX'&&!e.repeat&&!e.ctrlKey&&!e.altKey&&!e.metaKey)$('speed').click();
- if(e.code==='Home'||e.code==='End'||e.code==='KeyC'){e.preventDefault();camera(e.code==='Home'?0:e.code==='End'?1:.5);return}
+ if(e.code==='KeyQ')tab(!mode);if(e.code==='KeyT'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey)tech();
+ if(e.code==='Home'||e.code==='End'){e.preventDefault();camera(e.code==='Home'?0:1);return}
  if(key.startsWith('arrow')){
   if(compact.matches)panel('formation');
   e.preventDefault();let i=+(document.activeElement.dataset.slot??9);
@@ -14660,8 +14764,10 @@ const orderArt=Array(17).fill('data:,');
 const orderText=(r,e)=>RU?r:e;
 const artButton=id=>orderArt[id]==="data:,"?"":'<img alt="" class="orderPrint" src="'+commandPortrait(id)+'">';
 const rates=document.createElement('div');
-$('speed').setAttribute('aria-keyshortcuts','X 1 2 3 4');
- $('speed').title=orderText('Темп игры · 1–4 или X','Game speed · 1–4 or X');
+$('speed').setAttribute('aria-keyshortcuts','Shift+X 1 2 3 4');
+ $('speed').title=orderText('Темп игры · 1–4 или Shift+X','Game speed · 1–4 or Shift+X');
+ $('speed').setAttribute('aria-label',$('speed').title);
+ rates.title=$('speed').title;
  rates.id="rates"; rates.setAttribute('role','radiogroup');rates.setAttribute('aria-label',orderText('Темп игры','Game speed'));
 const paceKeys=document.createElement('div');
  paceKeys.id='paceKeys';
@@ -14827,7 +14933,7 @@ let waveJump=null;
 function requestWave(pointer=false){
  const g=game;
  if(!g||g.paused||loadingErg||g.done!==null||waveJump||!$('overlay').hidden||document.hidden)return;
- waveJump={g,from:g.t,until:g.next,focus:pointer?null:document.activeElement};
+ orderKeys.leave();waveJump={g,from:g.t,until:g.next,focus:pointer?null:document.activeElement};
  waveJump.fold=typeof timeFold==='undefined'?null:timeFold.start(g,g.next);
  waiting=false;acc=0;lastFrame=0;
  nextWaveKey.dataset.held='true';
@@ -14877,7 +14983,7 @@ for(let rate of [1,2,4,8]){
  const speedKey=document.createElement('button');speedKey.type="button";speedKey.textContent=rate+'×';speedKey.setAttribute("role","radio");
  const number=String(rates.children.length+1);
  speedKey.setAttribute('aria-keyshortcuts',number);
- speedKey.title=orderText('Темп ','Speed ')+rate+'× · '+number;
+ speedKey.title=orderText('Темп ','Speed ')+rate+'× · '+number+orderText(' · Shift+X меняет темп',' · Shift+X cycles speed');
  speedKey.onclick=()=>{speed=rate;render()};
  speedKey.onkeydown=e=>{
   if(e.key===' '){e.preventDefault();e.stopPropagation();if(!e.repeat)speedKey.click();return}
@@ -14980,6 +15086,10 @@ function dossier(back,page=0){
  [orderText('Технологии','Technology'),16,orderText('T2 открывается в 1:15 за 480 спайса. T3 доступен с 3:30 за 760. Полоса показывает оставшееся ожидание. Когда заполнится кнопка и хватит спайса, нажми «Изучить».','T2 becomes available at 1:15 for 480 spice. T3 opens at 3:30 for 760. Watch the timer bar. When the button fills and you have enough spice, select Research.'),orderText('Исследование длится 15 секунд. Пока идёт отсчёт, новые машины закрыты. До завершения можно отменить исследование и вернуть весь спайс.','Research takes 15 seconds. New vehicles unlock when research finishes. Cancel before completion for a full refund.')],
  [orderText('Камера','Camera'),8,orderText('Тяни поле для обзора. Масштаб меняется колесом, щипком и двойным нажатием. Поворот доступен стрелками, двумя пальцами или правой кнопкой мыши.','Drag to pan. Zoom with the wheel, pinch or double tap. Rotate with the arrows, two fingers or a right-button drag.'),orderText('Нажми на мини-карту, центр или полоску дома, чтобы перейти туда. Прицел вернёт автокамеру. Пробел ставит игру на паузу.','Tap the radar, center or a house bar to jump there. Use the crosshair to resume tracking. Space pauses the match.')]
  ];
+ if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+  chapters[0][3]+=orderText(' Верхний ряд — A S D F и G, если есть пятая колонка. Нижний начинается с Z, затем X C V. Спайс спишется при размещении.',' Use A S D F for the top row and G for a fifth column. The bottom row starts at Z, then X C V. Placing a unit spends spice.');
+  chapters.at(-1)[3]+=orderText(' Shift+F возвращает слежение в 3D, Shift+C показывает центр, Shift+X меняет темп.',' Shift+F resumes 3D tracking, Shift+C shows the center and Shift+X cycles speed.')
+ }
  const [title,pic,first,second]=chapters[page];
  modal('<section class="brief" tabindex="0"><aside>'+artButton(pic)+'</aside><h2>'+title+' · '+(page+1)+'/'+chapters.length+'</h2><p>'+first+'</p><p>'+second+'</p></section><nav id="chapters"></nav>',[[orderText('Назад','Back'),back,'primary']]);
  $('dialog').classList.add('briefing');deskPage('brief');
