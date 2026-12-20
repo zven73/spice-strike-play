@@ -9799,7 +9799,7 @@ const data=[
   u.solo=true;u.hp=u.max=profile(u).hp;
   u.carry=0;u.lastPace=0
  }
-const tiers=[null,[480,750],[760,2100]], WAVE=200, DELAY=300;
+const tiers=[null,[480,750],[760,2100]], FIRST_WAVE=200, WAVE=300, DELAY=300;
 const types=[4,3,10,8,2],market=[8,2,3,4,10];
 const roster=h=>[[0,8,2,3,4,10,5],[1,11,2,3,4,10,6],[0,1,9,2,11,3,10,7]][h];
 const range=n=>Array.from({length:n},(_,i)=>i);
@@ -9898,7 +9898,7 @@ function soilHit(g,x,y,type){
  soil.revision++
 }
 function start(seed=42,h=0,auto=false,enemy=(h+1)%3){
- const g={seed,soil:newField(),t:0,next:WAVE,wave:0,done:null,paused:false,units:[],queue:[],shots:[],tracks:new Map(),owner:2,fx:[],notes:[],sides:[],prices:quotes(seed,0),restock:rng(seed^17897),id:0};
+ const g={seed,soil:newField(),t:0,next:FIRST_WAVE,wave:0,done:null,paused:false,units:[],queue:[],shots:[],tracks:new Map(),owner:2,fx:[],notes:[],sides:[],prices:quotes(seed,0),restock:rng(seed^17897),id:0};
  for(let s=0;s<2;s++){
   const house=s?enemy:h,rand=rng(mix(seed,s));
   const p={s,house,auto:s===1||auto,cash:450,earned:0,harvest:1,delivery:0,again:0,midCash:0,tier:1,research:0,grid:Array(20).fill(null),stock:range(12).map(i=>types.includes(i)?1+Math.floor(rng(seed*31+i*79171)()*2):0),spent:0,kills:0,
@@ -12598,7 +12598,7 @@ function roomEditor(){
  if(draft[0].house!==house)chooseHouse(draft,0,house);
  const dlg=roomDialog;
  dlg.innerHTML='<header><b id="roomHeading">'+(RU?'Командный бой':'Team battle')+' · '+n+'×'+n+'</b><small>'+(RU?'Локально':'Local')+'</small></header>'+
- '<p>'+(RU?'Один дворец на команду. Свои деньги и строй у каждого. По паре каждые 20 с. Свой выход раз в ':'One palace per team. Separate funds and formations. A pair deploys every 20s. Each player deploys every ')+(WAVE*n/10)+(RU?' с.':'s.')+'</p>';
+ '<p>'+(RU?'Один дворец на команду. Свои деньги и строй у каждого. Первая пара через 20 с, затем каждые 30 с. Свой выход раз в ':'One palace per team. Separate funds and formations. First pair at 20s, then every 30s. Each player deploys every ')+(WAVE*n/10)+(RU?' с.':'s.')+'</p>';
  function pickSeat(node,id,field,title,options){
   const b=document.createElement('select');
   b.setAttribute('aria-label',title);b.id='seat-'+id+'-'+field;
@@ -12988,7 +12988,7 @@ const commandRefresh=(()=>{
  const meter=(el,amount)=>{el.classList.toggle('busy',amount>0);if(amount>0)el.style.setProperty('--done',Math.floor(amount*100)+'%')};
  return (g,p)=>{
   const div=$('game');div.style.setProperty('--affinity',houseColor[p.house]);
-  $('wave').style.setProperty('--countdown',Math.max(0,Math.min(100,100*(g.next-g.t)/(g.interval||WAVE)))+'%');
+  $('wave').style.setProperty('--countdown',Math.max(0,Math.min(100,100*(g.next-g.t)/(g.interval||FIRST_WAVE)))+'%');
   for(let a of g.sides){
    const b=$(a.s?'foe':'friend');b.dataset.h=a.house;
    for(let i=0;i<2;i++){
@@ -13024,7 +13024,7 @@ function watchDock(){
 function dispatchUI(g,p){
  const pending=p.grid.filter(v=>v?.eta).sort((a,b)=>a.eta-b.eta);
  const bar=$('port'),ship=$('cargo'),left=pending.length?pending[0].eta-g.t:0;
- progress($('wave'),1-(g.next-g.t)/(g.interval||WAVE));progress(bar,(g.t%600)/600);
+ progress($('wave'),1-(g.next-g.t)/(g.interval||FIRST_WAVE));progress(bar,(g.t%600)/600);
  if(ship){
   ship.onclick=watchDock;
   ship.title=RU?'Показать площадку космопорта':'View the landing pad';
@@ -13522,7 +13522,7 @@ function advice(g,p){
   let id=a.id,k=data[id].kind,reply=[2,3,p.house===0?10:1,p.house===2?9:4][k];
   return data[id].name+' → '+(a.fort===1?(RU?"турель":"turret"):(RU?"база":"base"))+(RU?" · ответ ":" · counter with ")+data[reply].name
  }
- if(g.t<WAVE)return (RU?"Ваша база внизу. Первый ряд идёт впереди.":"Your base is below. The first row leads.");
+ if(g.t<FIRST_WAVE)return (RU?"Ваша база внизу. Первый ряд идёт впереди.":"Your base is below. The first row leads.");
  const id=n.indexOf(Math.max(...n));
  if(!n[id])return (RU?"Враг пропустил выход. Наступай!":"Enemy skipped a wave. Push!");
  return (RU?"Враг · ":"Enemy · ")+data[id].name+' ×'+n[id]+(RU?"   /   потери врага ":"   /   enemy losses ")+p.kills
@@ -15131,7 +15131,7 @@ const jobBar=document.createElement('div');jobBar.id='jobBar';detailRack.append(
 function dossier(back,page=0){
  const chapters=[
  [orderText('Задача','Objective'),6,orderText('Твой дворец внизу. Разрушь вражеский дворец наверху. За уничтожение промежуточной башни получишь 300 спайса.','Your palace is at the bottom. Destroy the enemy palace at the top. Taking out the forward turret earns 300 spice.'),orderText('Выбери отряд во вкладке «Производство» и нажми + в строю. После первого заказа начнётся отсчёт. Первая линия строя ближе к врагу.','Pick a unit in Production and tap + in formation. The countdown starts with your first order. The top row is the front.')],
- [orderText('Волны','Waves'),0,orderText('Обе стороны выходят каждые 20 секунд. В команде строй выставляют по очереди. Твой выход раз в 20, 40 или 60 секунд. Чтобы переставить отряд, нажми его клетку, затем другую.','Both sides deploy every 20 seconds. Teammates take turns, so your formation enters every 20, 40 or 60 seconds. Tap your unit, then another slot to move or swap.'),orderText('Продажа убирает отряд из будущих волн. Бойцы на поле продолжат сражаться. Перестановка в строю не меняет сумму возврата.','Selling removes a unit from future waves. Those already on the field keep fighting. Moving a unit does not reset its resale value.')],
+ [orderText('Волны','Waves'),0,orderText('Первая волна через 20 секунд, затем каждые 30. Союзники выходят по очереди. Твой строй выходит раз в 30, 60 или 90 секунд. Чтобы переставить отряд, нажми его клетку, затем другую.','The first pair deploys at 20 seconds, then every 30. Teammates take turns. Your formation returns every 30, 60 or 90 seconds. Tap your unit, then another slot to move or swap.'),orderText('Продажа убирает отряд из будущих волн. Бойцы на поле продолжат сражаться. Перестановка в строю не меняет сумму возврата.','Selling removes a unit from future waves. Those already on the field keep fighting. Moving a unit does not reset its resale value.')],
  [orderText('Продажа','Selling'),2,orderText('До первого выхода отряда вернётся 100% цены, после него — 70% с округлением вниз. Скидка при продаже — 30%. За квад ценой 200 получишь 200 до выхода или 140 после.','Before the first deployment you get 100% back. After that you get 70%, rounded down, a 30% discount. A Quad that cost 200 sells for 200 before deployment or 140 afterwards.'),orderText('В космопорте учитывается цена при заказе. Пока фрегат в пути, продать отряд нельзя. Кнопка продажи показывает точную сумму возврата.','For Starport units the original order price counts. You cannot sell during delivery. The Sell button shows the exact refund.')],
  [orderText('Тактика','Tactics'),11,orderText('Трайки охотятся на пехоту. Лёгкая пехота быстро сближается с тяжёлой. Тяжёлая пехота пробивает броню. В производстве ×1 означает одного бойца, ×3 — отряд.','Trikes hunt infantry. Light infantry close in on heavy troops. Troopers pierce armor. Order one Trooper or a squad of three in Production.'),orderText('Держи РСЗО в тылу. Вблизи ракеты могут пролететь мимо. Через 8 минут урон по зданиям вырастает вчетверо.','Keep launchers in the rear. Rockets can overshoot at close range. After 8 minutes damage to structures quadruples.')],
  [orderText('Добыча','Harvest'),12,orderText('Пересеки середину первым. Линия останется твоей, пока её не пересечёт враг. Центр даёт +1 в секунду, с бойцом на чужой половине +2.','Cross the midpoint to claim it until the enemy crosses back. Control adds 1 spice per second, or 2 with a unit in enemy territory.'),orderText('После изучения T2 закажи харвестер в «Производстве» за 240. Сборка на базе длится 30 секунд, затем доход растёт на 1 в секунду. Отмени сборку или исследование до завершения, чтобы вернуть всю сумму.','At T2, order a harvester from Production for 240. Your base builds it in 30 seconds, then income rises by 1 per second. Cancel assembly or research before completion for a full refund.')],
